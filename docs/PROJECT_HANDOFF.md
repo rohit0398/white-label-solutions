@@ -338,6 +338,12 @@ Verification:
 - OTT product and article copy distinguishes HLS `.m3u8` playlists from the choice of provider. Use Mux Video or the agreed AWS media pipeline for OTT delivery. The adjacent implementation has both Mux playback and AWS MediaConvert/S3/CloudFront paths. Match costs and access controls to the actual deployment. Keep application hosting and Micro Drama copy separate from OTT media-provider wording.
 - The OTT article registry adds the guide to the blog index, related lists, and sitemap. OTT blog cards now derive their displayed month from the article date. The sitemap total is **77 canonical URLs**.
 
+## E-commerce build, launch, and scale guide — 2 December 2026
+
+- `/blog/build-scale-launch-ecommerce-platform` follows one product from its campaign link through checkout, payment confirmation, dispatch, and returns. It compares white-label and custom workflows and includes illustrative warehouse capacity and contribution-margin calculations.
+- The guide reuses the existing e-commerce article template, early storefront and Android examples, real storefront and product-variant screenshots, and an e-commerce walkthrough. Provider, carrier, ERP, and migration requirements are scoped separately.
+- The guide registry adds the English route to the blog index, related links, and sitemap. The sitemap total is **78 canonical URLs**.
+
 ## Verification and release status
 
 ### E-commerce follow-up on 22 November

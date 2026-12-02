@@ -1,8 +1,10 @@
 import type { CommerceGuide } from "@/lib/content/ecommerce-guides";
 import { CASE_STUDIES } from "@/lib/content/case-studies";
 import { ECOMMERCE_PATHS } from "@/lib/solution-paths";
+import { ECOMMERCE_LAUNCH_PLAYBOOK } from "@/lib/content/ecommerce-launch-playbook";
 
 export const ECOMMERCE_OPERATIONS_GUIDES = {
+  launchPlaybook: ECOMMERCE_LAUNCH_PLAYBOOK,
   cashOnDelivery: {
     slug: "ecommerce-cash-on-delivery",
     title: "Cash on Delivery for E-Commerce: Checkout, Failed Deliveries, and Returns",

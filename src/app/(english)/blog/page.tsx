@@ -125,7 +125,7 @@ export default function BlogIndexPage() {
     },
     ...Object.entries(ECOMMERCE_GUIDES).map(([key, guide]): BlogPost => ({
       slug: guide.slug,
-      category: key === "cost" ? "Pricing & ROI" : key === "app" ? "Mobile Apps" : key === "cashOnDelivery" ? "Store Operations" : "Web Engineering",
+      category: key === "cost" ? "Pricing & ROI" : key === "app" ? "Mobile Apps" : key === "cashOnDelivery" || key === "launchPlaybook" ? "Store Operations" : "Web Engineering",
       pillar: "ecommerce",
       title: guide.title,
       excerpt: guide.description,
@@ -135,6 +135,7 @@ export default function BlogIndexPage() {
       tags: key === "inventory" ? ["Inventory", "Warehouses", "Fulfillment"]
         : key === "migration" ? ["Store Migration", "SEO", "White Label"]
         : key === "cashOnDelivery" ? ["Cash on Delivery", "Returns", "Fulfillment"]
+        : key === "launchPlaybook" ? ["White Label", "Launch Planning", "Growth"]
         : key === "cost" ? ["Development Cost", "Source Code", "Hosting"]
         : key === "app" ? ["iOS and Android", "Checkout", "App Store Review"]
         : ["Storefront", "Checkout", "Fulfillment"],
