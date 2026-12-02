@@ -360,7 +360,7 @@ export default function OttVideoStreamingDevelopmentPage() {
               <ul className="space-y-2 text-xs text-ink-2">
                 <li>✓ Widescreen streaming website with a browsable catalog</li>
                 <li>✓ Native Flutter iOS &amp; Android apps with offline downloading &amp; TV casting</li>
-                <li>✓ Central Video CMS with multi-bitrate HLS encoding and signed token security</li>
+                <li>✓ Central video CMS and adaptive HLS (.m3u8) delivery with Mux or AWS</li>
                 <li>✓ Stripe recurring subscription billing (SVOD) &amp; Google AdMob video ads (AVOD)</li>
                 <li>✓ Deployed directly into your private AWS, GCP, or Cloudflare accounts</li>
                 <li>✓ 0% platform commission · You own all customer accounts and video assets</li>

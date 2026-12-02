@@ -137,10 +137,15 @@ export function TechStackStrip({
     { name: englishMessage("home.private.cloud.vpc.b8691a9"), desc: englishMessage("TechStackStrip.100.client.owned.account.6f0bc49"), icon: Lock },
   ];
 
+  const ottVideoDelivery = {
+    ...hlsStream,
+    desc: englishMessage("OttScope.mediaDelivery"),
+  };
+
   const ottAllStack = [
     { name: "Next.js 16", desc: englishMessage("TechStackStrip.16.9.widescreen.smart.tv.portal.32673de"), icon: Layers },
     { name: "Flutter 3.x", desc: englishMessage("TechStackStrip.native.ios.android.tv.apps.014934c"), icon: Smartphone },
-    { name: englishMessage("TechStackStrip.cloudflare.aws.0bffcf1"), desc: englishMessage("TechStackStrip.multi.bitrate.1080p.4k.transcode.0a99ce2"), icon: Film },
+    ottVideoDelivery,
     { name: englishMessage("TechStackStrip.airplay.cast.dd49670"), desc: englishMessage("TechStackStrip.1.tap.tv.casting.background.audio.c5c7100"), icon: Tv },
     { name: englishMessage("TechStackStrip.stripe.in.app.625c549"), desc: englishMessage("TechStackStrip.direct.svod.vip.subscriptions.b3b8e44"), icon: CreditCard },
     { name: englishMessage("home.private.cloud.vpc.b8691a9"), desc: englishMessage("TechStackStrip.100.client.owned.private.vpc.3fc1e66"), icon: Lock },
@@ -150,7 +155,7 @@ export function TechStackStrip({
     { name: "Next.js 16", desc: englishMessage("TechStackStrip.16.9.widescreen.tv.ready.hub.7724228"), icon: Layers },
     { name: englishMessage("TechStackStrip.hls.js.adaptive.da7bc87"), desc: englishMessage("TechStackStrip.sub.second.first.frame.buffer.ff38dee"), icon: Film },
     { name: englishMessage("TechStackStrip.stripe.billing.9517bf0"), desc: englishMessage("TechStackStrip.direct.recurring.svod.vip.passes.4af2864"), icon: CreditCard },
-    { name: "Cloudflare Stream", desc: englishMessage("TechStackStrip.wholesale.cdn.video.pipeline.948274f"), icon: ShieldCheck },
+    ottVideoDelivery,
     { name: "PostgreSQL", desc: englishMessage("TechStackStrip.acid.metadata.video.database.02c3bc7"), icon: Server },
     { name: englishMessage("home.private.cloud.vpc.b8691a9"), desc: englishMessage("TechStackStrip.100.client.owned.account.6f0bc49"), icon: Lock },
   ];
@@ -160,7 +165,7 @@ export function TechStackStrip({
     { name: englishMessage("TechStackStrip.airplay.chromecast.35a8d61"), desc: englishMessage("TechStackStrip.1.tap.big.screen.tv.casting.cd744b0"), icon: Tv },
     { name: englishMessage("TechStackStrip.offline.storage.b7efd1b"), desc: englishMessage("TechStackStrip.encrypted.local.downloads.71341f8"), icon: Download },
     { name: englishMessage("TechStackStrip.apple.play.store.070a631"), desc: englishMessage("TechStackStrip.in.app.purchase.vip.passes.3127556"), icon: CreditCard },
-    { name: "Cloudflare Stream", desc: englishMessage("TechStackStrip.multi.bitrate.adaptive.hls.a0f4270"), icon: Film },
+    ottVideoDelivery,
     { name: englishMessage("home.private.cloud.vpc.b8691a9"), desc: englishMessage("TechStackStrip.100.client.owned.aws.account.11d95aa"), icon: Lock },
   ];
 

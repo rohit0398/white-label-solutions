@@ -18,6 +18,7 @@ import { Sparkles, ChevronRight } from "lucide-react";
 import { BlogGrid, BlogPost } from "@/components/blog/BlogGrid";
 
 const blogDescription = "Practical guides for white-label Micro Drama, OTT, e-commerce, booking, delivery, property, and solar CRM platforms. Plan workflows, integrations, and launches.";
+const blogMonthFormat = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 export const metadata: Metadata = {
   title: "White-Label Software Guides | Streaming, Commerce & Business",
@@ -96,7 +97,19 @@ export default function BlogIndexPage() {
 
   const posts: BlogPost[] = [
     ...BUSINESS_PLATFORM_GUIDES.map((guide): BlogPost => ({ slug: guide.slug, category: "Business Platforms", pillar: "business-platforms", title: guide.title, excerpt: guide.description, readTime: "Launch guide", date: "November 2026", tags: guide.tags })),
-    ...OTT_ARTICLES.map((article): BlogPost => ({ slug: article.slug, category: "OTT Streaming", pillar: "ott", title: article.title, excerpt: article.description, readTime: "Launch guide", date: "November 2026", tags: article.tags ?? ["OTT Streaming", "Launch Planning", "Monetization"] })),
+    ...OTT_ARTICLES.map((article): BlogPost => {
+      const date = article.dateModified ?? article.datePublished;
+      return {
+        slug: article.slug,
+        category: "OTT Streaming",
+        pillar: "ott",
+        title: article.title,
+        excerpt: article.description,
+        readTime: "Launch guide",
+        date: date ? blogMonthFormat.format(new Date(date)) : "",
+        tags: article.tags ?? ["OTT Streaming", "Launch Planning", "Monetization"],
+      };
+    }),
     ...DRAMA_ARTICLES.map((article): BlogPost => ({ slug: article.slug, category: "Short Drama", pillar: "short-drama", title: article.title, excerpt: article.description, readTime: "Launch guide", date: "November 2026", featured: article.slug === "short-drama-app-development", tags: article.tags ?? ["Short Drama", "Launch Planning", "Monetization"] })),
     {
       slug: "ott-video-streaming-development",
@@ -117,7 +130,7 @@ export default function BlogIndexPage() {
       title: guide.title,
       excerpt: guide.description,
       readTime: "Launch guide",
-      date: new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date("dateModified" in guide ? guide.dateModified : ECOMMERCE_GUIDE_UPDATED)),
+      date: blogMonthFormat.format(new Date("dateModified" in guide ? guide.dateModified : ECOMMERCE_GUIDE_UPDATED)),
       featured: false,
       tags: key === "inventory" ? ["Inventory", "Warehouses", "Fulfillment"]
         : key === "migration" ? ["Store Migration", "SEO", "White Label"]
