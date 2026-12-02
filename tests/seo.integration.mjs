@@ -4,7 +4,7 @@ const sitemapResponse = await fetch(`${origin}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 77);
+assert.equal(urls.length, 78);
 assert.equal(sitemap.includes("<lastmod>"), false);
 const dramaGuides = [
   "add-short-drama-to-ott-app",
@@ -32,7 +32,7 @@ const ottGuides = ["build-scale-launch-ott-platform", "live-ott-streaming-checkl
 for (const slug of ottGuides) {
   assert.ok(urls.some(url => new URL(url).pathname === `/blog/${slug}`), `Missing OTT guide in sitemap: ${slug}`);
 }
-const commerceGuides = ["ecommerce-cash-on-delivery", "move-to-white-label-ecommerce-platform", "multi-warehouse-ecommerce-inventory"];
+const commerceGuides = ["build-scale-launch-ecommerce-platform", "ecommerce-cash-on-delivery", "move-to-white-label-ecommerce-platform", "multi-warehouse-ecommerce-inventory"];
 const businessGuides = ["launch-white-label-taxi-booking-app", "white-label-food-delivery-platform-guide", "appointment-booking-software-staff-calendar", "real-estate-listing-website-lead-generation", "solar-crm-lead-to-installation-workflow"];
 for (const slug of businessGuides) assert.ok(urls.some(url => new URL(url).pathname === `/blog/${slug}`), `Missing business guide: ${slug}`);
 for (const slug of commerceGuides) {
