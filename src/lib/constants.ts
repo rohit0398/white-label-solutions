@@ -658,12 +658,12 @@ export const CINEMATIC_OTT_FAQS: Faq[] = [
     a: englishMessage("constants.you.receive.a.complete.16.9.widescreen.strea.8f83196"),
   },
   {
-    q: englishMessage("constants.how.does.cloudflare.stream.video.pricing.wor.e869cc5"),
-    a: englishMessage("constants.cloudflare.stream.charges.raw.wholesale.usag.ad350b2"),
+    q: englishMessage("OttScope.videoCostsQuestion"),
+    a: englishMessage("OttScope.videoCostsAnswer"),
   },
   {
     q: englishMessage("constants.what.ongoing.server.and.infrastructure.costs.16d124d"),
-    a: englishMessage("constants.because.the.platform.is.deployed.in.your.pri.678042f"),
+    a: englishMessage("OttScope.hostingCostsAnswer"),
   },
   {
     q: englishMessage("constants.can.viewers.cast.16.9.videos.to.smart.tvs.a030ebc"),

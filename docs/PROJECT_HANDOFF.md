@@ -1,6 +1,6 @@
 # Project handoff: Mechatron Lab Solutions
 
-Last updated: **27 November 2026** (Asia/Calcutta).
+Last updated: **2 December 2026** (Asia/Calcutta).
 
 This document records the recent decisions and verified implementation so another AI agent or IDE can continue without reconstructing the conversation. Paths below are relative to the repository root. Current source and the user's latest instructions take precedence over this dated snapshot.
 
@@ -330,6 +330,13 @@ Verification:
 - `/blog/add-short-drama-to-ott-app` helps broadcasters decide between a homepage row, a vertical tab, and a standalone app. It covers catalog ownership, existing subscriber access, shared links, playback checks, and a pilot with rollback criteria.
 - The guide cites ViX MicrO and Peacock's own announcements. The early MicroDrama demos and screenshots illustrate the standalone product. Connections to an existing OTT service are separately scoped, so this guide uses a walkthrough heading and excludes the standard launch timeline.
 - The English route is included through the existing registry in the blog index, related guides, and sitemap. The sitemap total is now **76 canonical URLs**.
+
+## OTT build, launch, and scale guide — 2 December 2026
+
+- `/blog/build-scale-launch-ott-platform` covers prebuilt versus custom scope, separate application and video-delivery capacity, a worked cost and traffic example, a staged VOD rollout, and first-title marketing.
+- The published OTT scope covers on-demand web and mobile. Live channels, dedicated TV apps, DRM, and custom integrations are separately scoped. The early MicroDrama test builds and screenshot are labeled as references. The article uses the approved launch heading for the base package.
+- OTT product and article copy distinguishes HLS `.m3u8` playlists from the choice of provider. Use Mux Video or the agreed AWS media pipeline for OTT delivery. The adjacent implementation has both Mux playback and AWS MediaConvert/S3/CloudFront paths. Match costs and access controls to the actual deployment. Keep application hosting and Micro Drama copy separate from OTT media-provider wording.
+- The OTT article registry adds the guide to the blog index, related lists, and sitemap. OTT blog cards now derive their displayed month from the article date. The sitemap total is **77 canonical URLs**.
 
 ## Verification and release status
 

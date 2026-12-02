@@ -1,5 +1,6 @@
 import type { DramaArticle } from "@/lib/content/short-drama-articles";
 import { CASE_STUDIES } from "@/lib/content/case-studies";
+import { OTT_LAUNCH_PLAYBOOK } from "@/lib/content/ott-launch-playbook";
 import { OTT_PATHS } from "@/lib/solution-paths";
 
 export const OTT_COST_SLUG = "white-label-ott-platform-cost";
@@ -7,6 +8,7 @@ export const OTT_MONETIZATION_SLUG = "ott-monetization-svod-avod-tvod";
 export const LIVE_OTT_CHECKLIST_SLUG = "live-ott-streaming-checklist";
 
 export const OTT_ARTICLES: DramaArticle[] = [
+  OTT_LAUNCH_PLAYBOOK,
   {
     slug: LIVE_OTT_CHECKLIST_SLUG,
     title: "Live OTT Streaming Checklist for Broadcasters and Events",
@@ -139,8 +141,8 @@ export const OTT_ARTICLES: DramaArticle[] = [
         id: "viewing-cost-example", title: "Forecast delivery from viewing, not account count",
         paragraphs: [
           "Start with active viewers multiplied by average viewing time. For example, 2,000 viewers watching 90 minutes each in a month produce 180,000 viewer-minutes. A service with 20,000 registered accounts could deliver less if most accounts are inactive. These are planning examples, not measured usage for our customers.",
-          "For a provider charging per delivered minute, multiply billable delivered minutes by its current rate. If a hypothetical rate were $1 per 1,000 minutes, that example would produce $180 of delivery charges before storage and other costs. This rate is an arithmetic assumption, not a supplier quote. Cloudflare Stream currently separates storage and delivery by minutes; use its live pricing and account terms for an actual forecast.",
-          "For a data-based service, estimate delivery from average bitrate and viewing duration, then apply the relevant region and CDN rates. Playback retries, preloading, caching, and provider billing rules can affect the measured usage. Compare estimates against the provider's real usage dashboard after a small release.",
+          "For a provider charging per delivered minute, multiply billable delivered minutes by the applicable rate. At an illustrative rate of $1 per 1,000 minutes, 180,000 billable delivery minutes would cost $180 before credits, storage, or other charges. Mux prices input, storage, and delivery separately. Use its current tiers and account terms for a Mux forecast.",
+          "For an AWS setup, forecast encoding with MediaConvert and storage with S3, then check the applicable CloudFront pricing plan. If delivery is priced by data volume, estimate it from average bitrate and viewing duration, with the applicable rates for your regions. Compare the forecast against measured usage after a small release.",
         ],
         bullets: ["Catalog storage: the total duration and versions kept online", "Viewer delivery: people watching multiplied by average watch time", "Peak demand: concurrent sessions and application traffic", "Other media costs: encoding, protection, and optional live services"],
       },
@@ -168,7 +170,8 @@ export const OTT_ARTICLES: DramaArticle[] = [
     ],
     sources: [
       { title: "AWS Well-Architected: cost optimization for streaming media", url: "https://docs.aws.amazon.com/wellarchitected/latest/streaming-media-lens/cost-optimization.html" },
-      { title: "Cloudflare Stream: current storage and delivery pricing", url: "https://developers.cloudflare.com/stream/pricing/" },
+      { title: "Mux Video pricing for input, storage, and delivery", url: "https://www.mux.com/pricing" },
+      { title: "AWS on-demand media services", url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/on-demand-video.html" },
       { title: "Apple: subscriptions and ongoing value", url: "https://developer.apple.com/app-store/subscriptions/" },
     ],
   },

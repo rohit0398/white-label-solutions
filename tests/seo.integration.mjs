@@ -4,7 +4,7 @@ const sitemapResponse = await fetch(`${origin}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 76);
+assert.equal(urls.length, 77);
 assert.equal(sitemap.includes("<lastmod>"), false);
 const dramaGuides = [
   "add-short-drama-to-ott-app",
@@ -28,7 +28,7 @@ const dramaGuides = [
 for (const slug of dramaGuides) {
   assert.ok(urls.some(url => new URL(url).pathname === `/blog/${slug}`), `Missing guide in sitemap: ${slug}`);
 }
-const ottGuides = ["live-ott-streaming-checklist", "white-label-ott-platform-cost", "ott-monetization-svod-avod-tvod"];
+const ottGuides = ["build-scale-launch-ott-platform", "live-ott-streaming-checklist", "white-label-ott-platform-cost", "ott-monetization-svod-avod-tvod"];
 for (const slug of ottGuides) {
   assert.ok(urls.some(url => new URL(url).pathname === `/blog/${slug}`), `Missing OTT guide in sitemap: ${slug}`);
 }
