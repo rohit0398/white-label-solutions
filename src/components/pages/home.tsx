@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Closing } from "@/components/sections/Closing";
+import { ChristmasCorner, ChristmasEffects } from "@/components/sections/ChristmasEffects";
 import { Faq } from "@/components/sections/Faq";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomePlatformsDeck } from "@/components/sections/HomePlatformsDeck";
@@ -77,7 +78,7 @@ export default function HomePage({ language = "en" }: { language?: Language }) {
 
       <Navbar />
       <main className="flex-1">
-        <HomeHero />
+        <HomeHero decoration={<ChristmasEffects />} />
         <HomePlatformsDeck />
         <TechStackStrip
           mode="home"
@@ -100,6 +101,7 @@ export default function HomePage({ language = "en" }: { language?: Language }) {
         />
       </main>
       <Footer />
+      <ChristmasCorner />
     </div>
   );
 }

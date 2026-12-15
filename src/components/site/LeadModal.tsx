@@ -1,6 +1,7 @@
 "use client";
 import { ADDITIONAL_PLATFORM_SUMMARIES, isAdditionalPlatformId } from "@/lib/additional-platform-paths";
 import { resolveInitialPackage } from "@/lib/lead-interest";
+import { CHRISTMAS_OFFER_PACKAGE } from "@/lib/christmas-offer";
 import { englishMessage } from "@/lib/messages";
 import { useMessages } from "@/components/site/useMessages";
 import { useContactWhatsApp } from "@/components/site/useContactWhatsApp";
@@ -15,6 +16,7 @@ import { usePathname } from "next/navigation";
 import { LeadSubmissionError, submitLead } from "@/lib/submit-lead";
 import { validateLeadFields, type LeadFieldErrors } from "@/lib/lead-validation";
 import { LeadFieldWarning, LeadFormWarning, leadSubmissionMessage } from "@/components/site/LeadFormWarnings";
+import { DemoTimePicker } from "@/components/site/DemoTimePicker";
 import { BRAND } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { POPULAR_COUNTRIES, ALL_COUNTRIES } from "@/lib/countryCodes";
@@ -61,12 +63,13 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
   const [selectedPackage, setSelectedPackage] = useState(() =>
     resolveInitialPackage(selectedTierId, pathname)
   );
+  const christmasInquiry = selectedTierId === CHRISTMAS_OFFER_PACKAGE;
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<LeadFieldErrors>({});
   const submittingRef = React.useRef(false);
-  const [showDetails, setShowDetails] = useState(false);
+  const [showDetails, setShowDetails] = useState(christmasInquiry);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -74,9 +77,9 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
     phone: "",
     company: "",
     message: "",
+    preferredDemoTime: "",
     honeypot: "",
   });
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submittingRef.current) return;
@@ -84,7 +87,7 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
     const showFieldErrors = (issues: LeadFieldErrors) => {
       setFieldErrors(issues);
       if (issues.message) setShowDetails(true);
-      const firstField = issues.name ? "name" : issues.email ? "email" : "message";
+      const firstField = issues.name ? "name" : issues.email ? "email" : issues.message ? "message" : "preferredDemoTime";
       requestAnimationFrame(() => formElement.querySelector<HTMLElement>(`#lead-${firstField}`)?.focus());
     };
     setError(null);
@@ -104,6 +107,7 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
         phone: fullPhone,
         company: form.company,
         message: form.message.trim() || undefined,
+        preferredDemoTime: form.preferredDemoTime || undefined,
         package: selectedPackage,
         honeypot: form.honeypot,
       };
@@ -137,7 +141,9 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
     (k: keyof typeof form) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
       setForm((prev) => ({ ...prev, [k]: e.target.value }));
-      if (k === "name" || k === "email" || k === "message") setFieldErrors(prev => ({ ...prev, [k]: undefined }));
+      if (k === "name" || k === "email" || k === "message") {
+        setFieldErrors(prev => ({ ...prev, [k]: undefined }));
+      }
     };
 
   return (
@@ -166,13 +172,15 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
             </h2>
             <p className="mt-2 text-ink-2 text-sm sm:text-[15px] leading-relaxed">
               {translateCopy(
-                Object.values(SHORT_DRAMA_PACKAGES).some((id) => id === selectedPackage)
-                  ? englishMessage("ShortDrama.top.modalIntro")
-                  : Object.values(OTT_PACKAGES).some((id) => id === selectedPackage)
-                    ? englishMessage("OttOverview.modalIntro")
-                    : isAdditionalPlatformId(selectedPackage) || selectedPackage === "more-platforms"
-                      ? englishMessage("MorePlatforms.modalIntro")
-                      : t.leadModal.subtitle
+                selectedPackage === CHRISTMAS_OFFER_PACKAGE
+                  ? englishMessage("ChristmasOffer.inquiryIntro")
+                  : Object.values(SHORT_DRAMA_PACKAGES).some((id) => id === selectedPackage)
+                    ? englishMessage("ShortDrama.top.modalIntro")
+                    : Object.values(OTT_PACKAGES).some((id) => id === selectedPackage)
+                      ? englishMessage("OttOverview.modalIntro")
+                      : isAdditionalPlatformId(selectedPackage) || selectedPackage === "more-platforms"
+                        ? englishMessage("MorePlatforms.modalIntro")
+                        : t.leadModal.subtitle
               )}
             </p>
 
@@ -190,6 +198,9 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
                     onChange={(e) => setSelectedPackage(e.target.value)}
                     className="w-full h-11 rounded-md border border-line bg-wash/50 hover:bg-wash px-3 pr-8 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-ink transition-colors cursor-pointer appearance-none"
                   >
+                    {christmasInquiry && (
+                      <option value={CHRISTMAS_OFFER_PACKAGE}>{translateCopy(englishMessage("ChristmasOffer.inquiryPackage"))}</option>
+                    )}
                     {PLATFORM_OPTIONS.map((opt) => (
                       <option key={opt.id} value={opt.id}>
                         {translateCopy(opt.label)}
@@ -286,6 +297,17 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
                   />
                 </div>
               </div>
+
+              <DemoTimePicker
+                value={form.preferredDemoTime}
+                onChange={preferredDemoTime => {
+                  setForm(prev => ({ ...prev, preferredDemoTime }));
+                  setFieldErrors(prev => ({ ...prev, preferredDemoTime: undefined }));
+                }}
+                optionalLabel={translateCopy(t.leadModal.optional)}
+                disabled={loading}
+                error={fieldErrors.preferredDemoTime}
+              />
 
               {/* Progressive Disclosure: Optional Company & Project Notes */}
               <div className="pt-1">

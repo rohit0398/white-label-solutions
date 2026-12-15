@@ -39,6 +39,13 @@ The user explicitly rejected **"Estimated setup"** and rejected adding smaller s
 
 ## Recent homepage changes
 
+### Christmas decoration
+
+- The shared homepage hero shows ornaments, looping snowfall, and a small interactive snowman and tree by default. Set `CHRISTMAS_EFFECTS_ENABLED=false` in the deployment environment and redeploy to turn it off.
+- `src/components/sections/ChristmasEffects.tsx` gates the hero snowfall and the self-contained `ChristmasScene`. The snowman and tree stay fixed in the lower-left corner on the homepage and respect reduced-motion preferences.
+- The demo modal shows only valid UTC slots, at least one hour and up to 15 days ahead. Weekday times run every half hour from 14:30 to 22:00. Saturdays and Sundays offer 18:00, 18:30, and 19:00 UTC. The lead API validates the same slots and meetings are confirmed manually.
+- The limited-time Christmas offer is enabled by default and lazy-loads at least 15 seconds after page load. It offers a discount of up to US$1,000 on a suite with a source code license and opens an offer-specific quote inquiry. The homepage snowman and tree reopen the offer on demand. The six-hour cooldown applies to automatic displays. Set `CHRISTMAS_OFFER_ENABLED=false` and redeploy to hide it separately from the homepage animation.
+
 ### Product order and naming
 
 - **Micro Drama → E-commerce → OTT** in the hero product cards, platform-preview buttons, and pricing cards.

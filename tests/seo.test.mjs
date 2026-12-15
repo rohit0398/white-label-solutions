@@ -357,6 +357,84 @@ test("lead field rules accept common addresses and give specific correction code
   assert.equal(validateLeadFields({ name: "Test", email: "a".repeat(247) + "@example.com" }).email, "email_too_long");
   assert.equal(validateLeadFields({ name: "n".repeat(201), email: "test@example.com" }).name, "name_too_long");
   assert.equal(validateLeadFields({ name: "Test", email: "test@example.com", message: "n".repeat(LEAD_LIMITS.message + 1) }).message, "notes_too_long");
+  const lead = { name: "Test", email: "test@example.com" };
+  for (const preferredDemoTime of ["2000-01-01T12:00:00.000Z", "2099-02-30T12:00:00.000Z", "2099-01-01T12:00", {}]) {
+    assert.deepEqual(validateLeadFields({ ...lead, preferredDemoTime }), { preferredDemoTime: "preferred_demo_time_invalid" });
+  }
+});
+
+test("demo times use half-hour UTC slots within the daily hours and date limits", () => {
+  const { validateLeadFields, getDemoSchedule } = loadTs("src/lib/lead-validation.ts");
+  const lead = { name: "Test", email: "test@example.com" };
+  const bounds = now => {
+    const schedule = getDemoSchedule(now);
+    return { start: schedule[0].slots[0], end: schedule.at(-1).slots.at(-1) };
+  };
+  const now = Date.parse("2099-02-25T22:37:00.000Z");
+  const range = bounds(now);
+  assert.deepEqual(range, { start: "2099-02-26T14:30:00.000Z", end: "2099-03-12T22:00:00.000Z" });
+
+  for (const preferredDemoTime of [range.start, range.end, ""]) {
+    assert.deepEqual(validateLeadFields({ ...lead, preferredDemoTime }, now), {});
+  }
+  for (const preferredDemoTime of ["2099-02-25T21:30:00.000Z", "2099-02-27T14:00:00.000Z", "2099-02-27T15:15:00.000Z", "2099-02-27T22:30:00.000Z", "2099-02-30T16:00:00.000Z", "2099-03-13T14:30:00.000Z"]) {
+    assert.equal(validateLeadFields({ ...lead, preferredDemoTime }, now).preferredDemoTime, "preferred_demo_time_invalid");
+  }
+  assert.deepEqual(bounds(Date.parse("2099-02-25T21:00:00.000Z")), {
+    start: "2099-02-25T22:00:00.000Z",
+    end: "2099-03-12T21:00:00.000Z",
+  });
+  assert.deepEqual(bounds(Date.parse("2099-02-25T11:17:00.000Z")), {
+    start: "2099-02-25T14:30:00.000Z",
+    end: "2099-03-11T22:00:00.000Z",
+  });
+
+  for (const minute of ["27", "28"]) {
+    const today = "2099-02-25";
+    const clock = Date.parse(`${today}T14:${minute}:00Z`);
+    const schedule = getDemoSchedule(clock);
+    assert.equal(schedule[0].date, today);
+    assert.equal(schedule.at(-1).date, "2099-03-11");
+    const { slots } = schedule[0];
+    assert.deepEqual(slots.slice(0, 3).map(slot => slot.slice(11, 16)), ["15:30", "16:00", "16:30"]);
+    assert.equal(slots.at(-1), `${today}T22:00:00.000Z`);
+    assert.ok(schedule.every(day => day.slots.length > 0));
+    assert.ok(slots.every(preferredDemoTime => !validateLeadFields({ ...lead, preferredDemoTime }, clock).preferredDemoTime));
+  }
+  const cutoff = Date.parse("2099-02-25T21:00:00Z");
+  assert.deepEqual(getDemoSchedule(cutoff)[0], { date: "2099-02-25", slots: ["2099-02-25T22:00:00.000Z"] });
+  const afterCutoff = getDemoSchedule(cutoff + 1);
+  assert.equal(afterCutoff[0].date, "2099-02-26");
+  assert.equal(afterCutoff[0].slots[0], "2099-02-26T14:30:00.000Z");
+  assert.equal(afterCutoff.at(-1).slots.at(-1), "2099-03-12T21:00:00.000Z");
+  assert.equal(validateLeadFields({ ...lead, preferredDemoTime: "2099-02-25T22:00:00.000Z" }, cutoff + 1).preferredDemoTime, "preferred_demo_time_invalid");
+});
+
+test("Saturday and Sunday offer only three evening UTC slots, respecting both cutoffs", () => {
+  const { getDemoSchedule, isDemoTimeAvailable } = loadTs("src/lib/lead-validation.ts");
+  const now = Date.parse("2099-02-27T18:15:00Z");
+  const schedule = getDemoSchedule(now);
+  for (const date of ["2099-02-28", "2099-03-01"]) {
+    const day = schedule.find(entry => entry.date === date);
+    assert.deepEqual(day.slots, ["18:00", "18:30", "19:00"].map(time => `${date}T${time}:00.000Z`));
+    assert.ok(day.slots.every(slot => isDemoTimeAvailable(slot, now)));
+    assert.equal(isDemoTimeAvailable(`${date}T19:30:00.000Z`, now), false);
+    assert.equal(isDemoTimeAvailable(`${date}T14:30:00.000Z`, now), false);
+  }
+  const saturdayLastHour = Date.parse("2099-02-28T18:00:00Z");
+  assert.deepEqual(getDemoSchedule(saturdayLastHour)[0].slots, ["2099-02-28T19:00:00.000Z"]);
+  assert.equal(getDemoSchedule(saturdayLastHour + 1)[0].date, "2099-03-01");
+  assert.equal(schedule.at(-1).date, "2099-03-14");
+  assert.equal(schedule.at(-1).slots.at(-1), "2099-03-14T18:00:00.000Z");
+});
+
+test("the Christmas offer is eligible again at the six-hour cooldown boundary", () => {
+  const { canShowChristmasOffer, CHRISTMAS_OFFER_COOLDOWN_MS } = loadTs("src/lib/christmas-offer.ts");
+  const lastShown = Date.parse("2099-12-15T10:00:00Z");
+  assert.equal(canShowChristmasOffer(0, lastShown), true);
+  assert.equal(canShowChristmasOffer(lastShown, lastShown + CHRISTMAS_OFFER_COOLDOWN_MS - 1), false);
+  assert.equal(canShowChristmasOffer(lastShown, lastShown + CHRISTMAS_OFFER_COOLDOWN_MS), true);
+  assert.equal(canShowChristmasOffer(lastShown, lastShown + 1, true), true);
 });
 
 test("API never reports undelivered inquiries as accepted; notification requests are mocked", async t => {
@@ -383,6 +461,21 @@ test("API never reports undelivered inquiries as accepted; notification requests
     process.env.TELEGRAM_CHAT_ID = "fake-test-chat";
     globalThis.fetch = async url => String(url).includes("api.telegram.org") ? Response.json({ ok: true }) : new Response("failed", { status: 500 });
     assert.equal((await (await POST(request({}))).json()).accepted, true);
+    const notifications = [];
+    globalThis.fetch = async (_url, options) => {
+      notifications.push(JSON.parse(options.body).text);
+      return Response.json({ ok: true });
+    };
+    const { getDemoSchedule } = loadTs("src/lib/lead-validation.ts");
+    const { CHRISTMAS_OFFER_PACKAGE } = loadTs("src/lib/christmas-offer.ts");
+    const preferredDemoTime = getDemoSchedule(Date.now()).at(-1).slots.at(-1);
+    assert.equal((await (await POST(request({ preferredDemoTime, package: CHRISTMAS_OFFER_PACKAGE }))).json()).accepted, true);
+    assert.equal(notifications.length, 2);
+    for (const notification of notifications) {
+      assert.match(notification, /Preferred demo time \(UTC\):/);
+      assert.ok(notification.includes(preferredDemoTime.slice(0, 16).replace("T", " ")));
+      assert.ok(notification.includes("Christmas offer — platform suite + source code license"));
+    }
   } finally {
     globalThis.fetch = originalFetch;
     for (const [index, key] of keys.entries()) {

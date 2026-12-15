@@ -1,0 +1,160 @@
+.effect {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ornament {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  background: var(--ornament-color);
+  opacity: 0.82;
+  transform-origin: top;
+}
+
+.ornament::after {
+  position: absolute;
+  bottom: -0.45rem;
+  left: -0.225rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ornament-color);
+  content: "";
+}
+
+.flake {
+  display: none;
+  position: absolute;
+  inset-block: 0;
+  width: var(--flake-size);
+}
+
+.flake::before {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--theme-ink);
+  content: "";
+}
+
+.controls {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(0.625rem + env(safe-area-inset-bottom));
+  left: calc(0.625rem + env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+}
+
+.controls button {
+  color: var(--theme-ink);
+  cursor: pointer;
+}
+
+.characterButton {
+  display: grid;
+  width: 48px;
+  height: 52px;
+  place-items: center;
+  border-radius: 0.5rem;
+}
+
+.offerButton {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  padding: 0 0.75rem 0 0.2rem;
+  border: 1px solid var(--theme-line);
+  border-radius: 0.75rem;
+  background-color: var(--theme-paper);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.offerButton svg {
+  flex-shrink: 0;
+}
+
+.offerButton span {
+  margin-inline-start: 0.25rem;
+}
+
+.controls button:hover,
+.controls button:focus-visible {
+  background-color: var(--theme-wash);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid var(--theme-accent);
+}
+
+.character {
+  width: 38px;
+  height: 38px;
+}
+
+.snowman {
+  width: 46px;
+  height: 46px;
+}
+
+[aria-pressed="true"] .arm {
+  transform: rotate(-17deg);
+}
+
+.arm {
+  transform-origin: 27px 26px;
+}
+
+@media (max-width: 639px) {
+  .ornament {
+    scale: 0.75;
+  }
+
+  .flake:nth-of-type(n + 17) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ornament {
+    animation: sway 5.5s ease-in-out infinite;
+  }
+
+  .flake {
+    display: block;
+    animation: fall 12s linear infinite;
+  }
+
+  [aria-pressed="true"] .arm {
+    animation: wave 0.65s ease-in-out 3;
+  }
+
+  [aria-pressed="true"] .star {
+    animation: sparkle 0.8s ease-out 2;
+  }
+}
+
+@keyframes sway {
+  25% { transform: rotate(8deg); }
+  65% { transform: rotate(-5deg); }
+}
+
+@keyframes fall {
+  0% { transform: translate(0, -3%); opacity: 0; }
+  16%, 80% { opacity: 0.44; }
+  100% { transform: translate(2.5rem, 100%); opacity: 0; }
+}
+
+@keyframes wave {
+  50% { transform: rotate(-38deg); }
+}
+
+@keyframes sparkle {
+  50% { filter: drop-shadow(0 0 3px #ffe0a0); }
+}

@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import { Currency, Language } from "@/types";
 import { LeadModal } from "@/components/site/LeadModal";
 import { CookieConsent } from "@/components/site/CookieConsent";
+import { ChristmasOfferGate } from "@/components/site/ChristmasOfferGate";
 
 export type Theme = "dark" | "light";
 const memory = new Map<string, string>();
@@ -38,6 +39,7 @@ interface SiteContextValue {
   language: Language;
   setLanguage: (l: Language) => void;
   openDemo: (tierId?: string) => void;
+  openChristmasOffer?: () => void;
 }
 
 const SiteContext = createContext<SiteContextValue | null>(null);
@@ -46,7 +48,17 @@ const SiteContext = createContext<SiteContextValue | null>(null);
  * Holds the interactive state shared across the site (theme, currency, language, demo modal).
  * Automatically synchronizes language with URL sub-path (/es, /de, /fr, /hi, or / for English).
  */
-export function SiteProvider({ children, initialLanguage = "en", messages = {} }: { children: React.ReactNode; initialLanguage?: Language; messages?: MessageTable }) {
+export function SiteProvider({
+  children,
+  initialLanguage = "en",
+  messages = {},
+  christmasOfferEnabled = true,
+}: {
+  children: React.ReactNode;
+  initialLanguage?: Language;
+  messages?: MessageTable;
+  christmasOfferEnabled?: boolean;
+}) {
   const pathname = usePathname();
 
 
@@ -67,6 +79,7 @@ export function SiteProvider({ children, initialLanguage = "en", messages = {} }
   const serverCurrency = useCallback(() => defaultCurrency(language), [language]);
   const currency = useSyncExternalStore(subscribePreferences, readCurrency, serverCurrency);
   const [demoTier, setDemoTier] = useState<string | null>(null);
+  const [christmasOfferRequested, setChristmasOfferRequested] = useState(false);
 
   React.useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -81,10 +94,15 @@ export function SiteProvider({ children, initialLanguage = "en", messages = {} }
   }, [pathname]);
 
   const openDemo = useCallback((tierId: string = "launch") => setDemoTier(tierId), []);
+  const openChristmasOffer = useCallback(() => setChristmasOfferRequested(true), []);
+  const clearChristmasOfferRequest = useCallback(() => setChristmasOfferRequested(false), []);
 
   const value = useMemo(
-    () => ({ messages, theme, setTheme, toggleTheme, currency, setCurrency, language, setLanguage, openDemo }),
-    [messages, theme, setTheme, toggleTheme, currency, setCurrency, language, setLanguage, openDemo]
+    () => ({
+      messages, theme, setTheme, toggleTheme, currency, setCurrency, language, setLanguage, openDemo,
+      openChristmasOffer: christmasOfferEnabled ? openChristmasOffer : undefined,
+    }),
+    [messages, theme, setTheme, toggleTheme, currency, setCurrency, language, setLanguage, openDemo, christmasOfferEnabled, openChristmasOffer]
   );
 
   return (
@@ -94,6 +112,13 @@ export function SiteProvider({ children, initialLanguage = "en", messages = {} }
         <LeadModal key={demoTier} selectedTierId={demoTier} onClose={() => setDemoTier(null)} />
       )}
       <CookieConsent />
+      {christmasOfferEnabled && (
+        <ChristmasOfferGate
+          blocked={Boolean(demoTier)}
+          requested={christmasOfferRequested}
+          onClearRequest={clearChristmasOfferRequest}
+        />
+      )}
     </SiteContext.Provider>
   );
 }

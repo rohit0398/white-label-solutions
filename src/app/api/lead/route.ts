@@ -2,6 +2,7 @@ import { priceText } from "@/lib/pricing-catalog";
 import { ADDITIONAL_PLATFORM_SUMMARIES } from "@/lib/additional-platform-paths";
 import { SHORT_DRAMA_PACKAGES } from "@/lib/short-drama-offers";
 import { OTT_PACKAGES } from "@/lib/ott-offers";
+import { CHRISTMAS_OFFER_PACKAGE } from "@/lib/christmas-offer";
 import { deliveryRequestFailure, reportLeadIssue, sendTelegram, type DeliveryOutcome } from "@/lib/lead-delivery-alert";
 import { LEAD_LIMITS, validateLeadFields, type LeadFieldCode, type LeadFieldErrors } from "@/lib/lead-validation";
 import { NextResponse } from "next/server";
@@ -28,6 +29,7 @@ const PACKAGE_LABELS: Record<string, string> = {
   ...Object.fromEntries(ADDITIONAL_PLATFORM_SUMMARIES.map(platform => [platform.id, `${platform.title} — price on request`])),
   "more-platforms": "Additional software platform — price on request",
   "general": "General project inquiry",
+  [CHRISTMAS_OFFER_PACKAGE]: "Christmas offer — platform suite + source code license",
   "launch": priceText("🚀 White-Label Launch Package ({price:launch})"),
   "source-code-license": priceText("💻 Full Source Code & License ({price:source-code-license})"),
   "source-code": priceText("💻 Full Source Code & License ({price:source-code-license})"),
@@ -79,6 +81,7 @@ const fieldReasons: Record<LeadFieldCode, string> = {
   email_invalid: "Email format is invalid",
   email_too_long: "Email exceeds 254 characters",
   notes_too_long: "Notes exceed 8000 characters",
+  preferred_demo_time_invalid: "Preferred demo time is outside the weekday or weekend UTC schedule, or the one-hour to 15-day window",
 };
 
 export async function POST(request: Request) {
@@ -116,7 +119,9 @@ export async function POST(request: Request) {
     const company = submittedText(body.company, 240);
     const rawNotes = typeof body.message === "string" ? body.message.trim() : "";
     const notes = rawNotes.length <= LEAD_LIMITS.message ? rawNotes : submittedText(rawNotes, LEAD_LIMITS.message);
+    const preferredTime = submittedText(body.preferredDemoTime, 40);
     fields = [["Name", name], ["Email", email], ["Phone/WhatsApp", phone], ["Company", company], ["Notes", notes]];
+    if (preferredTime) fields.push(["Preferred demo time", preferredTime]);
     fields = fields.filter(([, value]) => value.length > 0);
 
     const fieldErrors = validateLeadFields(body);
@@ -131,6 +136,7 @@ export async function POST(request: Request) {
       ["Name", name], ["Email", email.toLowerCase()], ["Phone/WA", phone || "Not provided"],
       ["Company", company || "Not provided"], ["Package", packageLabel],
     ];
+    if (preferredTime) leadFields.push(["Preferred demo time (UTC)", preferredTime.slice(0, 16).replace("T", " ")]);
     if (notes) leadFields.push(["Notes", notes]);
     const cleanPhone = phone.replace(/[^0-9]/g, "");
     const telegramText = [
