@@ -1,4 +1,5 @@
 export const CHRISTMAS_OFFER_PACKAGE = "christmas-suite-license";
+export const CHRISTMAS_OFFER_END_DATE = "2027-01-07";
 export const CHRISTMAS_OFFER_DELAY_MS = 15_000;
 export const CHRISTMAS_OFFER_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 

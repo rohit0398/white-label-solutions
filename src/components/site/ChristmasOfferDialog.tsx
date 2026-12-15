@@ -6,7 +6,7 @@ import { ChristmasSnowman, ChristmasTree } from "@/components/sections/Christmas
 import { useSite } from "@/components/site/SiteProvider";
 import { useMessages } from "@/components/site/useMessages";
 import { Button } from "@/components/ui/Button";
-import { CHRISTMAS_OFFER_PACKAGE } from "@/lib/christmas-offer";
+import { CHRISTMAS_OFFER_END_DATE, CHRISTMAS_OFFER_PACKAGE } from "@/lib/christmas-offer";
 import { englishMessage } from "@/lib/messages";
 
 type ChristmasOfferDialogProps = {
@@ -18,7 +18,11 @@ type ChristmasOfferDialogProps = {
 export default function ChristmasOfferDialog({ manual, onDismiss, showIfEligible }: ChristmasOfferDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const translate = useMessages();
-  const { openDemo } = useSite();
+  const { language, openDemo } = useSite();
+  const endDate = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(CHRISTMAS_OFFER_END_DATE));
 
   useEffect(() => {
     const element = dialog.current;
@@ -53,7 +57,7 @@ export default function ChristmasOfferDialog({ manual, onDismiss, showIfEligible
     <dialog
       ref={dialog}
       aria-labelledby="christmas-offer-label christmas-offer-title"
-      aria-describedby="christmas-offer-description"
+      aria-describedby="christmas-offer-description christmas-offer-end-date"
       className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-line bg-paper p-0 text-ink shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-sm"
       onClose={onDismiss}
       onClick={event => {
@@ -89,9 +93,14 @@ export default function ChristmasOfferDialog({ manual, onDismiss, showIfEligible
           </h2>
         </div>
         <div className="space-y-4 px-6 py-5 sm:px-8">
-          <p id="christmas-offer-description" className="text-sm leading-relaxed text-ink-2 sm:text-[15px]">
-            {translate(englishMessage("ChristmasOffer.description"))}
-          </p>
+          <div className="space-y-1.5">
+            <p id="christmas-offer-description" className="text-sm leading-relaxed text-ink-2 sm:text-[15px]">
+              {translate(englishMessage("ChristmasOffer.description"))}
+            </p>
+            <p id="christmas-offer-end-date" className="text-xs text-ink-3">
+              {translate.format("ChristmasOffer.endDate", { value0: endDate })}
+            </p>
+          </div>
           <Button className="w-full justify-between" onClick={() => {
             dialog.current?.close();
             onDismiss();

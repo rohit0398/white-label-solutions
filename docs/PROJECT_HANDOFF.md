@@ -45,6 +45,7 @@ The user explicitly rejected **"Estimated setup"** and rejected adding smaller s
 - `src/components/sections/ChristmasEffects.tsx` gates the hero snowfall and the self-contained `ChristmasScene`. The snowman and tree stay fixed in the lower-left corner on the homepage and respect reduced-motion preferences.
 - The demo modal shows only valid UTC slots, at least one hour and up to 15 days ahead. Weekday times run every half hour from 14:30 to 22:00. Saturdays and Sundays offer 18:00, 18:30, and 19:00 UTC. The lead API validates the same slots and meetings are confirmed manually.
 - The limited-time Christmas offer is enabled by default and lazy-loads at least 15 seconds after page load. It offers a discount of up to US$1,000 on a suite with a source code license and opens an offer-specific quote inquiry. The homepage snowman and tree reopen the offer on demand. The six-hour cooldown applies to automatic displays. Set `CHRISTMAS_OFFER_ENABLED=false` and redeploy to hide it separately from the homepage animation.
+- The offer card lists 7 January 2027 as the final day. The date is configured in `src/lib/christmas-offer.ts` and localized in the popup.
 
 ### Product order and naming
 
