@@ -13,7 +13,7 @@ test("additional platforms have unique indexable pages, quote-based schema, real
   const { SITE_URL } = loadTs("src/lib/site-config.ts", cache);
   const paths = new Set(sitemap().map(item => new URL(item.url).pathname));
   assert.equal(ADDITIONAL_PLATFORMS.length, 5);
-  assert.equal(sitemap().length, 78);
+  assert.equal(sitemap().length, 79);
   assert.ok(paths.has("/solutions"));
   assert.equal(paths.has("/solutions/more-platforms"), false);
   for (const field of ["id", "heading", "seoTitle", "description"]) {
@@ -165,7 +165,10 @@ test("new streaming guides have discoverable routes, valid media, unique section
       }
     }
     assert.ok(article.nextStep?.links.some(link => link.href.startsWith("/solutions/")), article.slug);
-    for (const source of article.sources) assert.equal(new URL(source.url).protocol, "https:");
+    for (const source of article.sources) {
+      assert.equal(new URL(source.url).protocol, "https:");
+      if (source.sectionId) assert.ok(ids.includes(source.sectionId), source.url);
+    }
   }
 });
 

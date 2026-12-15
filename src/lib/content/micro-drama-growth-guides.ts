@@ -6,8 +6,108 @@ export const SHORT_DRAMA_LICENSING_SLUG = "short-drama-content-licensing";
 
 export const MICRO_DRAMA_MARKETING_SLUG = "micro-drama-marketing-strategy";
 export const MICRO_DRAMA_LOCALIZATION_SLUG = "localize-micro-drama-app";
+export const MICRO_DRAMA_AI_VIDEO_SLUG = "micro-drama-ai-video-trends";
 
 export const MICRO_DRAMA_GROWTH_GUIDES: DramaArticle[] = [
+  {
+    slug: MICRO_DRAMA_AI_VIDEO_SLUG,
+    title: "Micro Drama Trends for 2027 and How Studios Can Use AI Video",
+    seoTitle: "Micro Drama Trends 2027 and AI Video Generation for Studios",
+    description: "Explore 2027 micro drama trends and see how to use AI video generation for 9:16 pilots, trailers, and localization before committing to a full series.",
+    tags: ["Micro Drama Trends", "AI Video Generation", "Vertical Series"],
+    image: "/showcase/microdrama-web-player.webp",
+    datePublished: "2026-12-15",
+    intro: "AI video tools can now produce portrait clips for the same phone screen where people watch micro dramas. Going into 2027, the practical question for studios is which shots are worth generating and how to tell whether the finished episode works. This guide reviews late-2026 market research, then walks through a three-episode pilot, from first shot to release.",
+    takeaway: "Test one story with a small cast and one release language. Judge the work by finished footage, episode completion, and how many viewers start the next episode.",
+    launchHeadline: "See how a vertical series plays on a phone",
+    launchIntro: "Use our web, iOS, and Android demo builds to check how viewers find a series, move between episodes, and open VIP content. They show the publishing and viewing experience for finished episodes.",
+    nextStep: {
+      title: "Bring a finished episode to a publishing walkthrough",
+      text: "Share a portrait episode, its caption file, and where you want viewers to start watching. We can show how the finished files appear in the catalog and player on web, iOS, and Android, and walk through free and VIP access.",
+      links: [
+        { href: SHORT_DRAMA_PATHS.platform, label: "Explore the Micro Drama platform" },
+        { href: "/blog/publish-micro-drama-series", label: "Read the series publishing guide" },
+      ],
+      whatsappMessage: "Hi, I’m planning a Micro Drama pilot and would like a walkthrough of your publishing and viewing tools.",
+    },
+    sections: [
+      {
+        id: "micro-drama-trends",
+        title: "What the late-2026 research says about vertical drama",
+        paragraphs: [
+          "In its December 2026 update, Omdia forecast about US$14.1 billion in global microdrama revenue for the year. It also projected 220% revenue growth in Eastern Europe, reaching US$87 million. Those are market forecasts. For a studio releasing one series, they’re a reason to test a defined audience, such as Polish-speaking thriller viewers, and measure how that audience responds.",
+          "Coverage of Owl & Co’s October report put AI-generated titles at about two-thirds of new releases in Q3 2026 across 20 leading services outside China. That figure counts titles released across the tracked services. Watch time, repeat viewing, and paid conversion measure different parts of performance. The same coverage reported that ReelShort’s live-action titles were more likely to stay in its top 10% by views after 30 days.",
+          "Media Partners Asia’s November report also flagged thin margins outside China. When putting together a first release budget, track the cost of making an episode and the cost of finding an audience separately. Cutting production time leaves room to try more ideas. The release test tells you which ideas hold viewers.",
+        ],
+      },
+      {
+        id: "vertical-ai-video-tools",
+        title: "Where AI video fits in a 9:16 production",
+        paragraphs: [
+          "Google’s Veo 3.1 can use reference images for native 9:16 video. Runway’s Gen-4.5 documentation lists portrait output for image-to-video and clips from two to ten seconds. Adobe’s November Firefly update describes a video timeline with captions, generated transitions, and B-roll. Try comparable shots from your own story when choosing a tool. A five-second location shot and a five-second close-up with dialogue pose very different problems.",
+          "One way to start is to shoot the scenes that depend on the actors’ performances and generate a few establishing shots, inserts, or trailer variants. For an illustrated or synthetic series, lock the character and location references before making episode footage. Use the same wardrobe, lighting, and voice references across shots. Review a rough edit with sound so you can catch changes that look harmless when clips are viewed one by one.",
+          "Keep the approved reference images, shot list, audio stems, captions, and clean masters in your production files. An editor should be able to replace a shot later without rebuilding an episode around the original generation project.",
+        ],
+      },
+      {
+        id: "three-episode-pilot",
+        title: "Build a three-episode pilot around one turn in the story",
+        paragraphs: [
+          "Imagine a mystery about a hotel night clerk who receives a room key for a floor that doesn’t exist. In episode one, the key opens the elevator. In episode two, the clerk finds a guest list that includes their own name. In episode three, a familiar character appears on the security feed. Each episode has a moment that carries a viewer into the next.",
+          "Shoot or record the scenes that need a precise look or line reading first. Then test generated shots of the hotel exterior, the empty corridor, and the elevator display. If the room number or sign keeps changing, make those details in the edit and composite them into the shot. Keep captions clear of the player controls and check the final cut on a phone with sound off before approving it.",
+        ],
+        checklist: [
+          { title: "Make a shot list", text: "Mark which shots use live performance, animation, generated footage, or compositing, and name the person who approves each." },
+          { title: "Track usable footage", text: "Log every attempt, generation cost, editor time, and the seconds that make the approved cut." },
+          { title: "Review continuity", text: "Watch all three episodes in order and check faces, clothes, props, captions, audio levels, and the ending of each episode." },
+        ],
+      },
+      {
+        id: "rights-and-localization",
+        title: "Review voice, likeness, and disclosure before release",
+        paragraphs: [
+          "Before using a performer’s image or voice as a reference, agree in writing on uses such as scene replacements, synthetic dialogue, dubbing, and marketing clips. Have the production’s rights lead review the performer agreements and each tool’s commercial terms. If the production falls under a union agreement, check the applicable digital replica terms with the team that handles the contract.",
+          "Start localization with one language. Give a native-speaking reviewer the episode, transcript, and caption file so they can catch changes in meaning or awkward timing. If a dub is ready, try it with the picture on a phone and make sure the original audio remains easy for viewers to find wherever you offer a choice.",
+          "Review disclosure for each place you publish or promote the series. YouTube requires disclosure when generated or meaningfully altered content appears realistic. TikTok also requires labels for realistic AI-generated images, audio, or video. Keep disclosure notes with the master and check the upload settings for each channel.",
+        ],
+        options: [
+          { title: "Plan the first translated release", text: "Work through catalog language, audio, subtitles, and the viewer checks for one market.", href: `/blog/${MICRO_DRAMA_LOCALIZATION_SLUG}`, linkLabel: "Read the Micro Drama localization guide" },
+        ],
+      },
+      {
+        id: "publish-and-measure",
+        title: "Publish the pilot and measure where viewers continue",
+        paragraphs: [
+          "Give the opening episode one shareable destination so viewers from different trailer versions land in the same place. Keep the audience, episode, and access rules consistent when comparing trailers. Track episode one starts, completion, episode two starts, and first VIP actions separately. That shows whether a strong trailer is bringing people into the story and where they stop watching.",
+          "For the production budget, count generation attempts plus editing, voice, music, and review time. If twelve five-second clips make the cut from sixty attempts, the sixty attempts bought one minute of usable footage. Add the editor’s time before comparing the finished minute with the cost of a live-action scene.",
+          "Before release, rehearse a caption correction and an episode replacement. Check the new file in the player, confirm its position in the series, and open the original shared link. Editorial teams need a repeatable way to fix an episode once viewers have already started following the story.",
+        ],
+        image: { src: "/showcase/microdrama-admin-episodes.webp", alt: "MicroDrama demo admin panel showing episode order and publishing status" },
+        options: [
+          { title: "Plan the first audience test", text: "Pick a trailer destination and decide what to track from first play through paid access.", href: `/blog/${MICRO_DRAMA_MARKETING_SLUG}`, linkLabel: "Read the Micro Drama marketing guide" },
+        ],
+      },
+      {
+        id: "what-to-watch-in-2027",
+        title: "What to watch in 2027",
+        paragraphs: [
+          "Watch how audiences respond to different kinds of series, including thrillers, comedy, and stylized animation. For your own slate, compare how viewers continue after episode one across titles and languages. A premise that travels well can justify another dub, a longer season, or a second market.",
+          "Watch how many generated shots pass review across a full series. A tool update is useful when it saves time on the shots your editors keep and makes it easier to correct an episode later. Give the pilot a simple release decision based on acceptable cost per finished minute, a continuity review, and the number of viewers who start episode two.",
+        ],
+      },
+    ],
+    sources: [
+      { sectionId: "micro-drama-trends", title: "Omdia’s December 2026 microdrama forecast", url: "https://omdia.tech.informa.com/pr/2026/dec/eastern-europe-leads-global-microdrama-boom-with-220percent-revenue-growth-in-2026" },
+      { sectionId: "micro-drama-trends", title: "Owl & Co’s Q3 findings, covered by Vertical Observer", url: "https://verticalobserver.com/news/2026-10-21-owl-co-q3-ai-share-of-releases/" },
+      { sectionId: "micro-drama-trends", title: "Media Partners Asia’s November 2026 report", url: "https://www.media-partners-asia.com/reports/the-micro-drama-economy-2026" },
+      { sectionId: "vertical-ai-video-tools", title: "Google’s Veo 3.1 portrait-video update", url: "https://blog.google/innovation-and-ai/technology/ai/veo-3-1-ingredients-to-video/" },
+      { sectionId: "vertical-ai-video-tools", title: "Runway’s Gen-4.5 specifications", url: "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5" },
+      { sectionId: "vertical-ai-video-tools", title: "Adobe’s November 2026 Firefly video update", url: "https://blog.adobe.com/en/publish/2026/11/10/adobe-firefly-premiere-mobile-ways-create-videos-edit-content-perfect-soundtrack-stories" },
+      { sectionId: "rights-and-localization", title: "SAG-AFTRA’s 2026 TV and theatrical agreements", url: "https://www.sagaftra.org/contracts-industry-resources/contracts/2026-tvtheatrical-contracts" },
+      { sectionId: "rights-and-localization", title: "YouTube’s AI disclosure guidance", url: "https://support.google.com/youtube/answer/14328491?hl=en" },
+      { sectionId: "rights-and-localization", title: "TikTok’s AI-generated content guidance", url: "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content" },
+    ],
+  },
   {
     slug: SHORT_DRAMA_OTT_INTEGRATION_SLUG,
     title: "How to Add Micro Drama to an Existing OTT App",

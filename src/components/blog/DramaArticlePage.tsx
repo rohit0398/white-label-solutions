@@ -238,6 +238,7 @@ export default function DramaArticlePage({ slug, family = "short-drama" }: { slu
   const url = `${SITE_URL}/blog/${slug}`;
   const { previewSection, screenshots } = articleVisuals[slug] ?? {};
   const nextStep = article.nextStep ?? articleNextSteps[slug];
+  const furtherReading = article.sources.filter(source => !source.sectionId);
   const packageId = (ott ? OTT_PACKAGES : SHORT_DRAMA_PACKAGES)[nextStep?.offer ?? "platform"];
   const articleDate = article.dateModified ?? article.datePublished ?? updated;
   const whatsappUrl = nextStep?.whatsappMessage ? new URL(BRAND.contact.whatsappUrl) : undefined;
@@ -285,6 +286,13 @@ export default function DramaArticlePage({ slug, family = "short-drama" }: { slu
         {article.sections.map(({ id, ...section }) => <section key={id} id={id} className="space-y-5 scroll-mt-24">
           <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
           {section.paragraphs.map((paragraph, i) => <p key={i} className="text-ink-2 leading-relaxed">{paragraph}</p>)}
+          {article.sources.some(source => source.sectionId === id) && (
+            <ul aria-label={`Sources for ${section.title}`} className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-3">
+              {article.sources.filter(source => source.sectionId === id).map(source => (
+                <li key={source.url}><a href={source.url} className="underline underline-offset-4 hover:text-ink">{source.title}</a></li>
+              ))}
+            </ul>
+          )}
           {section.options && (
             <ul className="divide-y divide-line rounded-xl border border-line bg-wash">
               {section.options.map(option => (
@@ -343,11 +351,11 @@ export default function DramaArticlePage({ slug, family = "short-drama" }: { slu
             {nextStep.links.map(({ href, label }) => <Link key={href} href={href} className="text-sm underline underline-offset-4">{label}</Link>)}
           </div>
         </section>}
-        <section className="space-y-4">
+        {furtherReading.length > 0 && <section className="space-y-4">
           <h2 className="text-xl font-semibold">Sources and further reading</h2>
           {!article.datePublished && <p className="text-sm text-ink-3">App features and provider prices can change. The apps discussed here are independent of our product.</p>}
-          <ul className="list-disc pl-5 space-y-2 text-sm">{article.sources.map(source => <li key={source.url}><a href={source.url} className="underline underline-offset-4">{source.title}</a></li>)}</ul>
-        </section>
+          <ul className="list-disc pl-5 space-y-2 text-sm">{furtherReading.map(source => <li key={source.url}><a href={source.url} className="underline underline-offset-4">{source.title}</a></li>)}</ul>
+        </section>}
         <nav aria-label={`Related ${familyLabel} guides`} className="border-t border-line pt-8 space-y-4"><h2 className="text-xl font-semibold">More {familyLabel} guides</h2><ul className="space-y-3">{relatedArticles.filter(item => item.slug !== slug).map(item => <li key={item.slug}><Link href={`/blog/${item.slug}`} className="text-ink-2 underline underline-offset-4">{item.title}</Link></li>)}{ott && <li><Link href="/blog/ott-video-streaming-development" className="text-ink-2 underline underline-offset-4">OTT Streaming Development Guide for Web and Mobile</Link></li>}</ul></nav>
       </article>
     </main><Footer />
