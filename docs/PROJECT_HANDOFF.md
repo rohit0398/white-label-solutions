@@ -39,6 +39,14 @@ The user explicitly rejected **"Estimated setup"** and rejected adding smaller s
 
 ## Recent homepage changes
 
+### Christmas decoration
+
+- The shared homepage hero shows ornaments, looping snowfall, and a small interactive snowman and tree by default. Set `CHRISTMAS_EFFECTS_ENABLED=false` in the deployment environment and redeploy to turn it off.
+- `src/components/sections/ChristmasEffects.tsx` gates the hero snowfall and the self-contained `ChristmasScene`. The snowman and tree stay fixed in the lower-left corner on the homepage and respect reduced-motion preferences.
+- The demo modal shows only valid UTC slots, at least one hour and up to 15 days ahead. Weekday times run every half hour from 14:30 to 22:00. Saturdays and Sundays offer 18:00, 18:30, and 19:00 UTC. The lead API validates the same slots and meetings are confirmed manually.
+- The limited-time Christmas offer is enabled by default and lazy-loads at least 15 seconds after page load. It offers a discount of up to US$1,000 on a suite with a source code license and opens an offer-specific quote inquiry. The homepage snowman and tree reopen the offer on demand. The six-hour cooldown applies to automatic displays. Set `CHRISTMAS_OFFER_ENABLED=false` and redeploy to hide it separately from the homepage animation.
+- The offer card lists 7 January 2027 as the final day. The date is configured in `src/lib/christmas-offer.ts` and localized in the popup.
+
 ### Product order and naming
 
 - **Micro Drama → E-commerce → OTT** in the hero product cards, platform-preview buttons, and pricing cards.
@@ -208,6 +216,7 @@ The user requested additional Micro Drama and OTT blogs. Four English guides wer
 - Hypothetical campaign and delivery-cost calculations are explicitly examples, not customer results, market benchmarks, or a supplier quote. Do not turn the illustrative `$1 per 1,000 minutes` assumption into the site's asserted provider pricing.
 - Live channels, dedicated TV apps, commercial DRM, TVOD rentals, pay-per-view, and custom hybrid workflows remain separately scoped where indicated. A signed playback URL is not commercial DRM.
 - The blog index includes both article registries. Related Micro Drama lists pick up the new guides automatically; the existing OTT development guide now links to the new OTT articles and has a truthful modified date of `2026-11-22`.
+- The English `/blog/micro-drama-ai-video-trends` article covers late-2026 market data and a production pilot for 2027. It uses the shared demo and article template. A source can specify a section so its link appears next to the supporting text.
 - `src/app/sitemap.ts` includes all new routes; the sitemap now has **60 URLs**. The integration script expectations were updated, but the server-dependent integration run was not performed.
 - Verification: **14 unit tests passed**, including new content integrity checks; TypeScript and translation checks passed. Offline React rendering also checked metadata, Article schema, demo placement, package rendering, and two existing-guide regressions. Targeted ESLint had no errors; it reported an existing cleanup-expression warning in `tests/seo.test.mjs`.
 - No application server, full Next.js build, push, or deployment was performed for this content task. Temporary offline rendering files stay in ignored `scratch/`.

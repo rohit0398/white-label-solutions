@@ -194,7 +194,13 @@ export default function SiteDocument({
           }}
         />
 
-        <SiteProvider initialLanguage={language} messages={getLocaleMessages(language)}>{children}</SiteProvider>
+        <SiteProvider
+          initialLanguage={language}
+          messages={getLocaleMessages(language)}
+          christmasOfferEnabled={process.env.CHRISTMAS_OFFER_ENABLED !== "false"}
+        >
+          {children}
+        </SiteProvider>
         {process.env.VERCEL === "1" && <>
           <Analytics />
           <SpeedInsights />

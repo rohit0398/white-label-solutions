@@ -13,6 +13,7 @@ const fieldMessages: Record<LeadFieldCode, MessageId> = {
   email_invalid: "LeadForm.emailInvalid",
   email_too_long: "LeadForm.emailTooLong",
   notes_too_long: "LeadForm.notesTooLong",
+  preferred_demo_time_invalid: "LeadModal.preferredTimeInvalid",
 };
 
 export function leadSubmissionMessage(error: unknown): string {

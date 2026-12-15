@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { englishMessage } from "@/lib/messages";
 import { useMessages } from "@/components/site/useMessages";
@@ -11,10 +12,10 @@ import { Button } from "@/components/ui/Button";
 import { HeadingBadge } from "@/components/ui/HeadingBadge";
 import { LaunchTimeline } from "@/components/ui/LaunchTimeline";
 import { AnimatedHeadline } from "@/components/ui/AnimatedHeadline";
-import { MessageSquare, ArrowRight } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { homePlatforms } from "@/components/sections/home-platforms";
 
-export function HomeHero() {
+export function HomeHero({ decoration }: { decoration?: ReactNode }) {
   const translateCopy = useMessages();
   const { currency, language, openDemo } = useSite();
   const whatsappUrl = useContactWhatsApp();
@@ -127,6 +128,7 @@ export function HomeHero() {
           </article>
         ))}
       </div>
+      {decoration}
     </section>
   );
 }

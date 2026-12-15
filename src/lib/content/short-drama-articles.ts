@@ -32,7 +32,7 @@ export interface DramaArticle {
     options?: { title: string; text: string; href: string; linkLabel: string }[];
     builderComparison?: { name: string; href: string; offering: string; verify: string }[];
   }[];
-  sources: { title: string; url: string }[];
+  sources: { title: string; url: string; sectionId?: string }[];
 }
 
 export const MICRO_DRAMA_LAUNCH_SLUG = "launch-micro-drama-platform";

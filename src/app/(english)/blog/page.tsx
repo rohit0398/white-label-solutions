@@ -110,7 +110,20 @@ export default function BlogIndexPage() {
         tags: article.tags ?? ["OTT Streaming", "Launch Planning", "Monetization"],
       };
     }),
-    ...DRAMA_ARTICLES.map((article): BlogPost => ({ slug: article.slug, category: "Short Drama", pillar: "short-drama", title: article.title, excerpt: article.description, readTime: "Launch guide", date: "November 2026", featured: article.slug === "short-drama-app-development", tags: article.tags ?? ["Short Drama", "Launch Planning", "Monetization"] })),
+    ...DRAMA_ARTICLES.map((article): BlogPost => {
+      const date = article.dateModified ?? article.datePublished;
+      return {
+        slug: article.slug,
+        category: "Short Drama",
+        pillar: "short-drama",
+        title: article.title,
+        excerpt: article.description,
+        readTime: "Launch guide",
+        date: date ? blogMonthFormat.format(new Date(date)) : "November 2026",
+        featured: article.slug === "short-drama-app-development",
+        tags: article.tags ?? ["Short Drama", "Launch Planning", "Monetization"],
+      };
+    }),
     {
       slug: "ott-video-streaming-development",
       category: "OTT Streaming",
