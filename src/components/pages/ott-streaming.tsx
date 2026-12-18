@@ -112,7 +112,6 @@ export default function OttStreamingSolutionPage({ language = "en" }: { language
         {/* Dedicated Base Pricing ($4,999 / $1,999 / $20/hr) */}
         <Pricing
           id="pricing"
-          index={translateCopy(translateCopy(englishMessage("ott-streaming.04.pricing.licensing.9a07a1b")))}
           title={translateCopy(englishMessage("ott-streaming.transparent.cinematic.ott.platform.pricing.48d84a9"))}
           intro={translateCopy(englishMessage("ott-streaming.flat.one.time.fee.no.recurring.monthly.saas.1216f31"))}
           tiers={CINEMATIC_OTT_BASE_PRICING_TIERS}
@@ -122,7 +121,6 @@ export default function OttStreamingSolutionPage({ language = "en" }: { language
         {/* FAQ */}
         <Faq
           id="faq"
-          index={translateCopy(translateCopy(englishMessage("ott-streaming.05.frequently.asked.questions.6687547")))}
           title={translateCopy(englishMessage("ott-streaming.cinematic.ott.platform.questions.c701da0"))}
           intro={translateCopy(translateCopy(englishMessage("ott-streaming.clear.answers.on.video.cdn.bandwidth.economi.ddbdeae")))}
           items={translateCopy(CINEMATIC_OTT_FAQS)}

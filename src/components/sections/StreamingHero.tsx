@@ -7,6 +7,7 @@ import { useContactWhatsApp } from "@/components/site/useContactWhatsApp";
 import { useMessages } from "@/components/site/useMessages";
 import { buttonClass } from "@/components/ui/Button";
 import { HeadingBadge } from "@/components/ui/HeadingBadge";
+import { FloatingHeadingBadge } from "@/components/ui/FloatingHeadingBadge";
 import { LaunchTimeline } from "@/components/ui/LaunchTimeline";
 import Link from "@/components/ui/LocalizedLink";
 import { trackWhatsAppClick } from "@/lib/analytics";
@@ -18,11 +19,12 @@ interface StreamingHeroProps {
   intro: string;
   tierId: string;
   theme: "drama" | "ott";
+  previewClassName?: string;
   quickLinks: readonly { href: string; label: string }[];
   children?: ReactNode;
 }
 
-export function StreamingHero({ heading, badge, intro, tierId, theme, quickLinks, children }: StreamingHeroProps) {
+export function StreamingHero({ heading, badge, intro, tierId, theme, previewClassName, quickLinks, children }: StreamingHeroProps) {
   const t = useMessages();
   const title = t(heading);
   const whatsappUrl = useContactWhatsApp();
@@ -38,7 +40,7 @@ export function StreamingHero({ heading, badge, intro, tierId, theme, quickLinks
 
       <div className="mt-6 grid items-center gap-8 lg:min-h-[380px] lg:grid-cols-[minmax(0,0.93fr)_minmax(0,1.07fr)]">
         <div className="max-w-2xl">
-          <HeadingBadge category={theme} className="mb-4">{badge}</HeadingBadge>
+          {!children && <HeadingBadge category={theme} className="mb-4">{badge}</HeadingBadge>}
           <h1 className="w-fit text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-ink motion-safe:animate-[short-drama-title-in_380ms_ease-out] sm:text-5xl lg:text-[3.25rem]">
             <span className="short-drama-title-accent">{title}</span>
           </h1>
@@ -80,7 +82,12 @@ export function StreamingHero({ heading, badge, intro, tierId, theme, quickLinks
             ))}
           </div>
         </div>
-        {children}
+        {children && (
+          <div className={`relative min-w-0 ${previewClassName ?? ""}`}>
+            {children}
+            <FloatingHeadingBadge category={theme}>{badge}</FloatingHeadingBadge>
+          </div>
+        )}
       </div>
     </section>
   );

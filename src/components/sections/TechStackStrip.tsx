@@ -2,6 +2,7 @@
 import { englishMessage } from "@/lib/messages";
 import { useMessages } from "@/components/site/useMessages";
 import { ShortDramaCardRail } from "@/components/sections/ShortDramaCardRail";
+import { FloatingHeadingBadge } from "@/components/ui/FloatingHeadingBadge";
 import React from "react";
 import {
   ShieldCheck,
@@ -193,6 +194,7 @@ export function TechStackStrip({
 
   const isVideo = mode.startsWith("short-drama") || mode.startsWith("ott");
   const wideLayout = wide || isVideo;
+  const category = mode === "home" ? "default" : mode.startsWith("short-drama") ? "drama" : mode.startsWith("ott") ? "ott" : "ecommerce";
   const stackLabel = translateCopy(englishMessage("TechStackStrip.modern.engineering.stack.4f4abf1"));
   const cards = stack.map(({ name, desc, icon }) => (
     <EngineeringCard key={name} icon={icon} title={translateCopy(name)} description={translateCopy(desc)} compact={!wideLayout} />
@@ -225,19 +227,19 @@ export function TechStackStrip({
       className={wideLayout ? "border-t border-line bg-wash pt-10 pb-16 sm:pt-12 sm:pb-20" : "border-y border-line bg-wash py-10"}
     >
       <div className={wideLayout ? "wrap-wide space-y-8" : "wrap space-y-8"}>
-        <div className={wideLayout ? "space-y-2" : "flex flex-col justify-between gap-4 sm:flex-row sm:items-center"}>
-          <div>
-            <p className="text-xs font-mono text-accent uppercase tracking-wider font-semibold">{stackLabel}</p>
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+          <FloatingHeadingBadge placement="inline" category={category} className="ml-auto lg:order-2 lg:shrink-0 lg:max-w-[40%]">{stackLabel}</FloatingHeadingBadge>
+          <div className="min-w-0">
             <h2
               id={id ? `${id}-heading` : undefined}
-              className={wideLayout ? "mt-1 text-xl font-semibold tracking-tight text-ink sm:text-2xl" : "text-lg font-semibold tracking-tight text-ink mt-0.5"}
+              className={wideLayout ? "text-xl font-semibold tracking-tight text-ink sm:text-2xl" : "text-lg font-semibold tracking-tight text-ink"}
             >
               {translateCopy(headline)}
             </h2>
+            <p className={wideLayout ? "mt-2 text-sm font-mono text-ink-3" : "mt-2 text-xs font-mono text-ink-3 hidden sm:block"}>
+              {translateCopy(subheadline)}
+            </p>
           </div>
-          <p className={wideLayout ? "text-sm font-mono text-ink-3" : "text-xs font-mono text-ink-3 hidden sm:inline"}>
-            {translateCopy(subheadline)}
-          </p>
         </div>
 
         {/* 6-Technology Grid */}

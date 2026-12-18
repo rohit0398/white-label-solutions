@@ -177,7 +177,6 @@ export default function ShortDramaPlatformPage({ language = "en" }: { language?:
         {/* Dedicated Base Pricing ($4,999 / $1,999 / $20/hr) */}
         <Pricing
           id="pricing"
-          index={translateCopy(translateCopy(englishMessage("ott-streaming.04.pricing.licensing.9a07a1b")))}
           title={translateCopy(englishMessage("short-drama.transparent.short.drama.platform.pricing.0495389"))}
           intro={translateCopy(englishMessage("short-drama.flat.one.time.fee.no.recurring.monthly.saas.3151fdf"))}
           tiers={SHORT_DRAMA_BASE_PRICING_TIERS}
@@ -187,7 +186,6 @@ export default function ShortDramaPlatformPage({ language = "en" }: { language?:
         {/* FAQ */}
         <Faq
           id="faq"
-          index={translateCopy(translateCopy(englishMessage("ott-streaming.05.frequently.asked.questions.6687547")))}
           title={translateCopy(englishMessage("short-drama.short.drama.platform.questions.cf6373c"))}
           intro={translateCopy(translateCopy(englishMessage("short-drama.everything.you.need.to.know.about.app.publis.9d4992b")))}
           items={translateCopy(SHORT_DRAMA_FAQS)}

@@ -118,7 +118,6 @@ export default function OttAppDevelopmentPage() {
         {/* Dedicated Child Pricing ($2,999 / $999 / $15/hr) */}
         <Pricing
           id="pricing"
-          index="05 · Pricing &amp; Licensing"
           title="Transparent Streaming App Pricing"
           intro="Flat one-time fee. No recurring monthly SaaS rent, no bandwidth markups, and 0% revenue cut."
           tiers={CINEMATIC_OTT_APP_PRICING_TIERS}
@@ -128,7 +127,6 @@ export default function OttAppDevelopmentPage() {
         {/* FAQ */}
         <Faq
           id="faq"
-          index="06 · Frequently Asked Questions"
           title="OTT app questions"
           intro=""
           items={faqs}

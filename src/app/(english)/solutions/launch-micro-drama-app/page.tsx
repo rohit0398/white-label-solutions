@@ -119,7 +119,6 @@ export default function ShortDramaAppDevelopmentPage() {
         {/* Dedicated Child Pricing ($2,999 / $999 / $15/hr) */}
         <Pricing
           id="pricing"
-          index="05 · Pricing &amp; Licensing"
           title="Transparent Short-Drama App Pricing"
           intro="Flat one-time fee. No recurring monthly SaaS rent, no subscriber seat fees, and 0% revenue cut."
           tiers={SHORT_DRAMA_APP_PRICING_TIERS}
@@ -129,7 +128,6 @@ export default function ShortDramaAppDevelopmentPage() {
         {/* FAQ */}
         <Faq
           id="faq"
-          index="06 · Frequently Asked Questions"
           title="Short Drama app questions"
           intro=""
           items={faqs}

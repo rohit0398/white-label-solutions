@@ -9,7 +9,7 @@ import { useSite } from "@/components/site/SiteProvider";
 import { useContactWhatsApp } from "@/components/site/useContactWhatsApp";
 import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
-import { HeadingBadge } from "@/components/ui/HeadingBadge";
+import { FloatingHeadingBadge } from "@/components/ui/FloatingHeadingBadge";
 import { LaunchTimeline } from "@/components/ui/LaunchTimeline";
 import { AnimatedHeadline } from "@/components/ui/AnimatedHeadline";
 import { ArrowRight, MessageSquare } from "lucide-react";
@@ -39,12 +39,11 @@ export function HomeHero({ decoration }: { decoration?: ReactNode }) {
         <div className="absolute inset-0 bg-linear-to-r from-paper/90 via-paper/72 to-paper/55 md:from-paper md:from-25% md:via-paper/75 md:via-52% md:to-paper/15" />
         <div className="absolute inset-0 bg-linear-to-b from-paper/10 via-transparent to-paper" />
       </div>
-      <div className="wrap-wide">
+      <div className="wrap-wide relative">
+        <FloatingHeadingBadge className="relative top-auto right-auto mb-6 ml-auto w-fit max-w-full sm:right-auto lg:absolute lg:top-2 lg:right-6 lg:mb-0 lg:ml-0">
+          {translateCopy(englishMessage("HomeChooser.badge"))}
+        </FloatingHeadingBadge>
         <div className="max-w-xl space-y-6 lg:max-w-[34rem]">
-          <div>
-            <HeadingBadge category="default">{translateCopy(englishMessage("HomeChooser.badge"))}</HeadingBadge>
-          </div>
-
           <AnimatedHeadline
             as="h1"
             variant="default"

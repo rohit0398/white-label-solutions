@@ -13,6 +13,7 @@ import { imageDimensions } from "@/lib/image-dimensions";
 import { Button } from "@/components/ui/Button";
 import { AnimatedHeadline } from "@/components/ui/AnimatedHeadline";
 import { HeadingBadge, BadgeCategory } from "@/components/ui/HeadingBadge";
+import { FloatingHeadingBadge } from "@/components/ui/FloatingHeadingBadge";
 import { LaunchTimeline } from "@/components/ui/LaunchTimeline";
 import { MessageSquare } from "lucide-react";
 import { trackWhatsAppClick } from "@/lib/analytics";
@@ -54,6 +55,19 @@ export function Hero({
   const headlineText = headline ?? t.hero.headline;
   const subtitleText = subtitle ?? t.hero.subtitle;
   const storefront = mode === "web" ? "/showcase/commerce-marketplace.webp" : "/showcase/commerce-storefront.webp";
+  const floatingBadge = showScreenshot && category === "ecommerce";
+  const storefrontImage = (
+    <Image
+      src={storefront}
+      {...imageDimensions(storefront)}
+      alt={mode === "web"
+        ? englishMessage("EcommerceArchitecture.marketplaceImage")
+        : englishMessage("Hero.mechatron.lab.online.store.built.on.the.plat.0e5abc6")}
+      sizes="(min-width: 1088px) 545px, (min-width: 1024px) 52vw, calc(100vw - 48px)"
+      preload
+      className="h-auto w-full rounded-xl border border-line shadow-sm"
+    />
+  );
 
   return (
     <section id="hero" className="wrap-wide pb-10 pt-9 sm:pb-14 sm:pt-12">
@@ -76,11 +90,11 @@ export function Hero({
             </nav>
           )}
 
-          <div className="mb-6">
-            <HeadingBadge category={category}>
-              {badgeText}
-            </HeadingBadge>
-          </div>
+          {!floatingBadge && (
+            <div className="mb-6">
+              <HeadingBadge category={category}>{badgeText}</HeadingBadge>
+            </div>
+          )}
 
           <AnimatedHeadline
             as="h1"
@@ -139,7 +153,7 @@ export function Hero({
           </p>
         </div>
         {showScreenshot && mode === "app" && (
-          <div className="mx-auto grid w-full max-w-md grid-cols-2 items-center gap-3 sm:gap-4">
+          <div className="relative mx-auto grid w-full max-w-md grid-cols-2 items-center gap-3 sm:gap-4">
             <Image
               src="/showcase/commerce-app-catalog.webp"
               {...imageDimensions("/showcase/commerce-app-catalog.webp")}
@@ -157,20 +171,15 @@ export function Hero({
               loading="eager"
               className="h-auto w-full rounded-xl border border-line shadow-sm"
             />
+            {floatingBadge && <FloatingHeadingBadge category="ecommerce">{badgeText}</FloatingHeadingBadge>}
           </div>
         )}
-        {showScreenshot && mode !== "app" && (
-          <Image
-            src={storefront}
-            {...imageDimensions(storefront)}
-            alt={mode === "web"
-              ? englishMessage("EcommerceArchitecture.marketplaceImage")
-              : englishMessage("Hero.mechatron.lab.online.store.built.on.the.plat.0e5abc6")}
-            sizes="(min-width: 1088px) 545px, (min-width: 1024px) 52vw, calc(100vw - 48px)"
-            preload
-            className="h-auto w-full rounded-xl border border-line shadow-sm"
-          />
-        )}
+        {showScreenshot && mode !== "app" && (floatingBadge ? (
+          <div className="relative min-w-0">
+            {storefrontImage}
+            <FloatingHeadingBadge category="ecommerce">{badgeText}</FloatingHeadingBadge>
+          </div>
+        ) : storefrontImage)}
       </div>
     </section>
   );

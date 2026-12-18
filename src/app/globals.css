@@ -222,6 +222,58 @@ body,
   animation: breathingPulse 2.8s ease-in-out infinite;
 }
 
+.floating-heading-badge-logo {
+  filter: drop-shadow(0 0 1px rgb(211 171 92 / 45%));
+}
+
+@keyframes floatingBadgeLogoGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 1px rgb(211 171 92 / 45%));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 4px rgb(211 171 92 / 85%)) drop-shadow(0 0 7px rgb(211 171 92 / 40%));
+    transform: scale(1.1);
+  }
+}
+
+.floating-heading-badge svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  filter: drop-shadow(0 0 1px currentColor);
+}
+
+@keyframes floatingBadgeCategoryGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 1px currentColor);
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 4px currentColor);
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-heading-badge-logo {
+    animation: floatingBadgeLogoGlow 2.2s ease-in-out infinite;
+  }
+  .floating-heading-badge svg {
+    animation: floatingBadgeCategoryGlow 2.2s ease-in-out infinite;
+  }
+  .floating-heading-badge[data-motion-active="false"] .floating-heading-badge-logo,
+  .floating-heading-badge[data-motion-active="false"] svg,
+  .floating-heading-badge[data-motion-active="false"] :is(.shimmer-badge, .shimmer-badge-ecommerce, .shimmer-badge-drama, .shimmer-badge-ott) {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .floating-heading-badge[data-motion-active="false"] {
+    opacity: 0;
+  }
+}
+
 .animate-float-slow {
   animation: floatSlow 5s ease-in-out infinite;
 }

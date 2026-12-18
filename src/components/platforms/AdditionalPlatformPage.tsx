@@ -7,6 +7,7 @@ import { DemoButton } from "@/components/site/DemoButton";
 import { ContactWhatsAppLink } from "@/components/site/ContactForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buttonClass } from "@/components/ui/Button";
+import { FloatingHeadingBadge } from "@/components/ui/FloatingHeadingBadge";
 import { Section } from "@/components/ui/Section";
 import { ScreenshotGallery } from "@/components/ui/ScreenshotGallery";
 import { LaunchSteps } from "@/components/ui/LaunchSteps";
@@ -29,10 +30,9 @@ export default function AdditionalPlatformPage({ id }: { id: AdditionalPlatformI
       <JsonLd schema={generateFaqSchema(platform.faqs)} />
       <Navbar />
       <main className="flex-1">
-        <section className="wrap-wide grid items-center gap-10 py-16 sm:py-24 lg:min-h-[640px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+        <section className="wrap-wide grid items-center gap-10 pt-9 pb-16 sm:pt-12 sm:pb-24 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
-            <nav aria-label="Breadcrumb" className="mb-7 text-sm text-ink-3"><Link href={SOLUTIONS_CATALOG_PATH} className="inline-flex min-h-11 items-center hover:text-ink">Solutions</Link><span aria-hidden="true" className="mx-2">/</span><span>{platform.title}</span></nav>
-            <p className="mb-4 font-mono text-xs uppercase tracking-wider text-accent">White-label software</p>
+            <nav aria-label="Breadcrumb" className="mb-4 text-sm text-ink-3"><Link href={SOLUTIONS_CATALOG_PATH} className="inline-flex min-h-11 items-center hover:text-ink">Solutions</Link><span aria-hidden="true" className="mx-2">/</span><span>{platform.title}</span></nav>
             <h1 className="max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.25rem]">{platform.heading}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">{platform.intro}</p>
             <p className="mt-4 text-sm text-ink-3">Built for {platform.audience.charAt(0).toLowerCase() + platform.audience.slice(1)}.</p>
@@ -42,8 +42,11 @@ export default function AdditionalPlatformPage({ id }: { id: AdditionalPlatformI
               <a href="#live-demo" className={buttonClass("secondary")}>See the examples<ArrowRight aria-hidden="true" className="ml-2 size-4" /></a>
             </div>
           </div>
-          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-line bg-wash shadow-xl">
-            <Image src={platform.image} alt={`${platform.reference} ${platform.title} interface`} fill sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" preload className="object-contain" />
+          <div className="relative min-w-0">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-line bg-wash shadow-xl">
+              <Image src={platform.image} alt={`${platform.reference} ${platform.title} interface`} fill sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" preload className="object-contain" />
+            </div>
+            <FloatingHeadingBadge>White-label software</FloatingHeadingBadge>
           </div>
         </section>
 
