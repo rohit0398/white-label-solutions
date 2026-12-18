@@ -26,7 +26,7 @@ export interface PricingProps {
 
 export function Pricing({
   id = "pricing",
-  index,
+  index = "",
   title,
   intro,
   tiers,
@@ -40,7 +40,6 @@ export function Pricing({
   const t = TRANSLATIONS[language];
 
   const activeTiers = tiers || PRICING_TIERS;
-  const sectionIndex = index !== undefined ? index : t.pricing.index;
   const sectionTitle = title || t.pricing.title;
   const sectionIntro = intro !== undefined ? intro : t.pricing.intro;
   const showCalculator = !hideCalculator;
@@ -149,7 +148,7 @@ export function Pricing({
   return (
     <Section
       id={id}
-      index={sectionIndex}
+      index={index}
       title={translateCopy(sectionTitle)}
       intro={sectionIntro}
       className={calculatorOnly ? "border-t-0 py-0 sm:py-0" : undefined}

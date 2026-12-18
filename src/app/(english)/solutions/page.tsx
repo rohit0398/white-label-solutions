@@ -10,7 +10,7 @@ import { Footer } from "@/components/layout/Footer";
 import { DemoButton } from "@/components/site/DemoButton";
 import { buttonClass } from "@/components/ui/Button";
 import { AnimatedHeadline } from "@/components/ui/AnimatedHeadline";
-import { HeadingBadge } from "@/components/ui/HeadingBadge";
+import { FloatingHeadingBadge } from "@/components/ui/FloatingHeadingBadge";
 import { LaunchTimeline } from "@/components/ui/LaunchTimeline";
 import { PlatformCards } from "@/components/sections/MorePlatforms";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -311,33 +311,30 @@ export default function SolutionsCatalogPage() {
 
       <Navbar />
 
-      <main className="flex-1 py-16 sm:pt-12 sm:pb-24 space-y-20">
+      <main className="flex-1 pt-9 pb-16 sm:pt-12 sm:pb-24 space-y-20">
         {/* Header */}
-        <div className="wrap space-y-6">
-          <nav className="flex items-center gap-2 text-xs font-mono text-ink-3">
+        <div className="wrap-wide flex flex-col items-center gap-5 text-center">
+          <nav className="flex items-center justify-center gap-2 text-xs font-mono text-ink-3">
             <Link href="/" className="hover:text-ink">Home</Link>
             <span>/</span>
             <span className="text-ink">Solutions</span>
           </nav>
 
-          <div>
-            <HeadingBadge category="default">
-              Production Architectures · 100% Cloud Ownership
-            </HeadingBadge>
-          </div>
-
+          <FloatingHeadingBadge placement="inline">
+            Production Architectures · 100% Cloud Ownership
+          </FloatingHeadingBadge>
           <AnimatedHeadline
             as="h1"
-            className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight max-w-3xl"
+            className="max-w-3xl text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.035em] leading-[1.08]"
           >
             Production-Ready White-Label Software Architectures.
           </AnimatedHeadline>
 
-          <p className="text-lg sm:text-xl text-ink-2 leading-relaxed max-w-3xl">
+          <p className="max-w-2xl text-base sm:text-lg text-ink-2 leading-relaxed">
             Explore Micro Drama, e-commerce, and OTT platforms, plus booking, delivery, real estate, and solar business software. See the product details and available demos, then discuss the launch scope and quote.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <DemoButton size="md">
               Schedule solutions consultation →
             </DemoButton>
@@ -349,12 +346,12 @@ export default function SolutionsCatalogPage() {
 
         {/* Live Flagship Solutions Grid */}
         <div id="primary-platforms" className="wrap-wide space-y-10">
-          <div className="border-t border-line pt-10">
+          <div className="border-t border-line pt-10 text-center">
             <span className="font-mono text-xs text-ink-3 uppercase block mb-1">Flagship Solutions</span>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               Ready-to-Deploy Platforms
             </h2>
-            <LaunchTimeline />
+            <LaunchTimeline className="justify-center" />
             <Link href={OTHER_PLATFORMS_HREF} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">Explore booking, delivery, property, and solar platforms<ArrowRight aria-hidden="true" className="size-4" /></Link>
           </div>
 

@@ -12,6 +12,8 @@ export interface HeadingBadgeProps {
   category?: BadgeCategory;
   className?: string;
   showIcon?: boolean;
+  showBeacon?: boolean;
+  icon?: React.ReactNode;
 }
 
 /**
@@ -93,6 +95,8 @@ export function HeadingBadge({
   category,
   className,
   showIcon = true,
+  showBeacon = true,
+  icon,
 }: HeadingBadgeProps) {
   const translateCopy = useMessages();
 
@@ -111,23 +115,25 @@ export function HeadingBadge({
         className
       )}
     >
-      {showIcon && style.icon}
+      {showIcon && (icon ?? style.icon)}
 
       {/* Dual-ring active radar beacon */}
-      <span className="relative flex h-2 w-2 shrink-0">
-        <span
-          className={cn(
-            "animate-radar-ping absolute inline-flex h-full w-full rounded-full opacity-75",
-            style.beacon
-          )}
-        />
-        <span
-          className={cn(
-            "relative inline-flex rounded-full h-2 w-2",
-            style.beacon
-          )}
-        />
-      </span>
+      {showBeacon && (
+        <span aria-hidden="true" className="relative flex h-2 w-2 shrink-0">
+          <span
+            className={cn(
+              "animate-radar-ping absolute inline-flex h-full w-full rounded-full opacity-75",
+              style.beacon
+            )}
+          />
+          <span
+            className={cn(
+              "relative inline-flex rounded-full h-2 w-2",
+              style.beacon
+            )}
+          />
+        </span>
+      )}
 
       {/* Existing badge text */}
       <span className="min-w-0 break-words">{translateCopy(children)}</span>

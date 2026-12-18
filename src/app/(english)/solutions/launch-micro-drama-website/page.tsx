@@ -118,7 +118,6 @@ export default function ShortDramaWebsiteDevelopmentPage() {
         {/* Dedicated Child Pricing ($2,999 / $999 / $15/hr) */}
         <Pricing
           id="pricing"
-          index="05 · Pricing &amp; Licensing"
           title="Transparent Short-Drama Web Pricing"
           intro="Flat one-time fee. No recurring monthly SaaS rent, no subscriber seat fees, and 0% revenue cut."
           tiers={SHORT_DRAMA_WEB_PRICING_TIERS}
@@ -128,7 +127,6 @@ export default function ShortDramaWebsiteDevelopmentPage() {
         {/* FAQ */}
         <Faq
           id="faq"
-          index="06 · Frequently Asked Questions"
           title="Short Drama website questions"
           intro=""
           items={faqs}

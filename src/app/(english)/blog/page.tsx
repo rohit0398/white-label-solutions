@@ -12,7 +12,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { DemoButton } from "@/components/site/DemoButton";
 import { AnimatedHeadline } from "@/components/ui/AnimatedHeadline";
-import { HeadingBadge } from "@/components/ui/HeadingBadge";
+import { FloatingHeadingBadge } from "@/components/ui/FloatingHeadingBadge";
 import { Sparkles, ChevronRight } from "lucide-react";
 
 import { BlogGrid, BlogPost } from "@/components/blog/BlogGrid";
@@ -172,10 +172,10 @@ export default function BlogIndexPage() {
 
       <Navbar />
 
-      <main className="flex-1 py-16 sm:pt-12 sm:pb-24">
+      <main className="flex-1 pt-9 pb-16 sm:pt-12 sm:pb-24">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Header (Centered) */}
-          <div className="text-center max-w-3xl mx-auto space-y-4 flex flex-col items-center">
+          {/* Header */}
+          <header className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
             <nav className="flex items-center justify-center gap-2 text-xs font-mono text-ink-3">
               <Link href="/" className="hover:text-ink">
                 Home
@@ -184,23 +184,20 @@ export default function BlogIndexPage() {
               <span className="text-ink">Blog</span>
             </nav>
 
-            <div>
-              <HeadingBadge category="default">
-                Engineering Guides &amp; Market Insights
-              </HeadingBadge>
-            </div>
-
+            <FloatingHeadingBadge placement="inline">
+              Engineering Guides &amp; Market Insights
+            </FloatingHeadingBadge>
             <AnimatedHeadline
               as="h1"
-              className="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-ink"
+              className="text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.035em] leading-[1.08] text-ink"
             >
               Software Launch Guides, Workflows &amp; Architecture.
             </AnimatedHeadline>
 
-            <p className="text-base sm:text-lg text-ink-2 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-ink-2 leading-relaxed max-w-2xl">
               Practical guides for launching Micro Drama, e-commerce, OTT, booking, delivery, property, and solar business software. Explore product examples, plan the workflows, and prepare questions for a walkthrough.
             </p>
-          </div>
+          </header>
 
           {/* Interactive Filterable Blog Grid */}
           <BlogGrid posts={posts} />

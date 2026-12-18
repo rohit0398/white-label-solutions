@@ -85,7 +85,8 @@ export function OttOverview({ offer }: { offer: OttOffer }) {
   const featuresLabel = t(englishMessage("ShortDrama.top.stack.features"));
   return (
     <>
-      <StreamingHero heading={title} intro={intro} badge={englishMessage("OttOverview.badge")} tierId={tierId} theme="ott" quickLinks={quickLinks}>
+      <StreamingHero heading={title} intro={intro} badge={englishMessage("OttOverview.badge")} tierId={tierId} theme="ott" quickLinks={quickLinks}
+        previewClassName={offer === "app" ? "mx-auto w-full max-w-[23.25rem]" : undefined}>
         {image ? (
           <figure className="short-drama-hero-art min-w-0">
             <Image

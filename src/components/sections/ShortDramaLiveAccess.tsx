@@ -4,6 +4,7 @@ import { useMessages } from "@/components/site/useMessages";
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { FloatingHeadingBadge } from "@/components/ui/FloatingHeadingBadge";
 import { MICRODRAMA_DEMO } from "@/lib/constants";
 import { Check, ChevronDown, Copy, Download, Globe, Smartphone } from "lucide-react";
 
@@ -199,15 +200,20 @@ export function ShortDramaLiveAccess({
           <div className="shimmer-badge-drama absolute inset-x-0 top-0 h-0.5" aria-hidden="true" />
 
           <div className="p-5 sm:p-7">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                <LiveDot />
-                {translateCopy(landing ? landingCopy.badge : englishMessage("short-drama.live.test.build.c215c43"))}
-              </span>
+            <div className={landing ? "flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-6" : "space-y-3"}>
+              {landing ? (
+                <FloatingHeadingBadge placement="inline" category="drama" className="ml-auto lg:order-2 lg:shrink-0 lg:max-w-[40%]">{landingCopy.badge}</FloatingHeadingBadge>
+              ) : (
+                <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                  <LiveDot />
+                  {translateCopy(englishMessage("short-drama.live.test.build.c215c43"))}
+                </span>
+              )}
+              <div className="min-w-0">
+                <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{translateCopy(heading)}</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-2">{translateCopy(landing ? landingCopy.intro : englishMessage("ShortDramaLiveAccess.open.the.player.then.sign.in.with.google.or.bbff9da"))}</p>
+              </div>
             </div>
-
-            <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{translateCopy(heading)}</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-2">{translateCopy(landing ? landingCopy.intro : englishMessage("ShortDramaLiveAccess.open.the.player.then.sign.in.with.google.or.bbff9da"))}</p>
 
             <div className={`mt-5 grid gap-3 ${emphasis === "both" ? "md:grid-cols-3" : emphasis === "app" ? "sm:grid-cols-2" : ""}`}>
               {landing ? demoCardGroups[emphasis].map((platform) => {

@@ -85,7 +85,8 @@ export function ShortDramaOverview({ offer }: { offer: ShortDramaOffer }) {
   return (
     <>
       <StreamingHero heading={content.title} badge={content.badge} intro={content.intro}
-        tierId={SHORT_DRAMA_PACKAGES[offer]} quickLinks={quickLinks} theme="drama">
+        tierId={SHORT_DRAMA_PACKAGES[offer]} quickLinks={quickLinks} theme="drama"
+        previewClassName={offer === "app" ? "mx-auto w-full max-w-[23.25rem] lg:max-w-[28rem]" : undefined}>
         {content.image && (
           <figure className="short-drama-hero-art min-w-0">
             <Image

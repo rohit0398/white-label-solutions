@@ -14,21 +14,20 @@ export interface FaqProps {
   items?: { q: string; a: string }[];
 }
 
-export function Faq({ id = "faq", index, title, intro, items }: FaqProps = {}) {
+export function Faq({ id = "faq", index = "", title, intro, items }: FaqProps = {}) {
   const translateCopy = useMessages();
 
   const { language } = useSite();
   const t = TRANSLATIONS[language];
 
   const activeItems = items || t.faq.items;
-  const activeIndex = index !== undefined ? index : t.faq.index;
   const activeTitle = title || t.faq.title;
   const activeIntro = intro !== undefined ? intro : t.faq.intro;
 
   return (
     <Section
       id={id}
-      index={activeIndex}
+      index={index}
       title={translateCopy(activeTitle)}
       intro={activeIntro}
     >
