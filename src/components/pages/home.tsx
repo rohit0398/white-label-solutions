@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Closing } from "@/components/sections/Closing";
 import { ChristmasCorner, ChristmasEffects } from "@/components/sections/ChristmasEffects";
 import { Faq } from "@/components/sections/Faq";
@@ -17,19 +16,11 @@ import { ALL_HOME_SHOWCASE_PROJECTS } from "@/lib/constants";
 import { getLocaleMessages } from "@/lib/locale-messages";
 import { createLocalizer, englishMessage } from "@/lib/messages";
 import { generateBreadcrumbSchema, generateFaqSchema } from "@/lib/schema";
-import { languageAlternates, localizedPath, SITE_URL } from "@/lib/site-config";
-import { LOCALIZED_SEO } from "@/lib/translations/seo";
+import { localizedPath, SITE_URL } from "@/lib/site-config";
+import { landingMetadata } from "@/lib/localized-metadata";
 import type { Language } from "@/types";
 
-const { title, description, ogLocale } = LOCALIZED_SEO.en;
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/", languages: languageAlternates("/") },
-  openGraph: { title, description, url: "/", siteName: "Mechatron Lab Solutions", locale: ogLocale, type: "website", images: ["/og-image.png"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
-};
+export const metadata = landingMetadata("en", "home");
 
 const launchSteps = [
   { title: englishMessage("HomeRollout.choose.title"), text: englishMessage("HomeRollout.choose.text") },

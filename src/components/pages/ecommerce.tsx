@@ -1,10 +1,6 @@
-import { ECOMMERCE_PATHS } from "@/lib/solution-paths";
 import { createLocalizer, englishMessage } from "@/lib/messages";
 import { getLocaleMessages } from "@/lib/locale-messages";
 import type { Language } from "@/types";
-import { FAMILY_PACKAGE, schemaPrice } from "@/lib/pricing-catalog";
-import { languageAlternates, localizedPath, SITE_URL } from "@/lib/site-config";
-import type { Metadata } from "next";
 import { FAQS } from "@/lib/constants";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -18,56 +14,15 @@ import { Faq } from "@/components/sections/Faq";
 import { Closing } from "@/components/sections/Closing";
 import Link from "@/components/ui/LocalizedLink";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { generateBreadcrumbSchema, generateFaqSchema, generateSoftwareSchema } from "@/lib/schema";
+import { landingMetadata, productPageSchemas } from "@/lib/localized-metadata";
 
-const title = "Launch an E-Commerce Platform | Web, iOS & Android";
-const description = englishMessage("EcommerceHero.platformIntro");
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: ECOMMERCE_PATHS.platform,
-    languages: languageAlternates(ECOMMERCE_PATHS.platform),
-  },
-  openGraph: {
-    title,
-    description,
-    url: ECOMMERCE_PATHS.platform,
-    images: ["/og-image.png"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+export const metadata = landingMetadata("en", "ecommerce");
 
 export default function EcommerceSolutionPillarPage({ language = "en" }: { language?: Language }) {
   const translateCopy = createLocalizer(language, getLocaleMessages(language));
 
-  const siteUrl = SITE_URL;
-  const pagePath = localizedPath(ECOMMERCE_PATHS.platform, language);
+  const { breadcrumbSchema, faqSchema, softwareSchema } = productPageSchemas(language, "ecommerce", "platform", FAQS);
 
-  const breadcrumbs = [
-    { name: translateCopy(englishMessage("ecommerce.home.70f8bb9")), item: language === "en" ? "/" : `/${language}` },
-    { name: translateCopy(englishMessage("ecommerce.solutions.05b004a")), item: "/solutions" },
-    { name: translateCopy(englishMessage("ecommerce.pre.built.e.commerce.store.f5dda60")), item: pagePath },
-  ];
-
-  const breadcrumbSchema = generateBreadcrumbSchema(siteUrl, breadcrumbs);
-  const faqSchema = generateFaqSchema(translateCopy(FAQS));
-  const softwareSchema = generateSoftwareSchema({
-    name: translateCopy(englishMessage("ecommerce.pre.built.e.commerce.store.mobile.apps.compl.6e7c01d")),
-    description:
-      translateCopy(englishMessage("ecommerce.complete.pre.built.white.label.e.commerce.ar.93dfe17")),
-    price: schemaPrice(FAMILY_PACKAGE["ecommerce"]),
-    url: pagePath,
-    operatingSystem: "Web, iOS, Android, Cloud (AWS, GCP, Azure, DigitalOcean)",
-    applicationCategory: "BusinessApplication",
-    siteUrl,
-  });
 
   return (
     <div data-page-family="ecommerce" data-page-template="shared" className="min-h-screen flex flex-col bg-paper text-ink">
@@ -109,7 +64,7 @@ export default function EcommerceSolutionPillarPage({ language = "en" }: { langu
             {englishMessage("EcommercePricing.compare")}
           </Link>
         </Pricing>
-        <Faq index="" items={translateCopy(FAQS)} />
+        <Faq index="" items={FAQS} />
         <Closing headline={englishMessage("EcommerceClosing.title")} description={englishMessage("EcommerceClosing.description")} />
       </main>
 

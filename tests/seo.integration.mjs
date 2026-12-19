@@ -4,7 +4,7 @@ const sitemapResponse = await fetch(`${origin}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 79);
+assert.equal(urls.length, 103);
 assert.equal(sitemap.includes("<lastmod>"), false);
 const dramaGuides = [
   "micro-drama-ai-video-trends",
@@ -64,11 +64,12 @@ for (const url of urls) {
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
     const target = new URL(href, url);
     if (target.origin === new URL(url).origin) {
-      const targetPath = target.pathname.replace(/^\/en(?=\/)/, "").replace(/\/$/, "");
+      const targetPath = target.pathname.replace(/^\/(?:en|es|de|fr|hi)(?=\/)/, "").replace(/\/$/, "");
       assert.equal(retiredPaths.has(targetPath), false, `Retired link on ${path}: ${href}`);
     }
   }
   const lang = path.match(/^\/(es|de|fr|hi)(\/|$)/)?.[1] || "en";
+  const englishPath = path.replace(/^\/(es|de|fr|hi)(?=\/|$)/, "") || "/";
   assert.match(html, new RegExp(`<html[^>]*lang="${lang}"`), path);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, path);
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
@@ -83,6 +84,19 @@ for (const url of urls) {
   assert.equal(nodes.some(node => node.aggregateRating), false, path);
   const products = nodes.filter(node => node["@type"] === "SoftwareApplication");
   assert.equal(products.length, path.includes("/solutions/") ? 1 : 0, path);
+  const isPrimaryProduct = movedRoutes.some(([oldPath, newPath]) => newPath === englishPath && oldPath !== "/solutions/more-platforms");
+  if (isPrimaryProduct || englishPath === "/") {
+    for (const locale of ["en", "es", "de", "fr", "hi", "x-default"]) {
+      const prefix = locale === "en" || locale === "x-default" ? "" : "/" + locale;
+      const expected = new URL(url).origin + prefix + (englishPath === "/" && prefix ? "" : englishPath);
+      const alternates = [...html.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/g)].map(match => match[0]);
+      assert.ok(alternates.some(tag => tag.toLowerCase().includes(`hreflang="${locale}"`) && tag.includes(`href="${expected}"`)), `Alternate ${locale}: ${path}`);
+    }
+  }
+  if (isPrimaryProduct) {
+    assert.equal(products[0].offers.priceCurrency, { en: "USD", es: "USD", de: "EUR", fr: "EUR", hi: "INR" }[lang], path);
+    assert.equal(products[0].offers.url, url, path);
+  }
   if (/\/solutions\/launch-(taxi-booking-platform|food-delivery-platform|appointment-booking-platform|real-estate-platform|solar-crm)$/.test(path)) {
     assert.equal(products[0].offers, undefined, `No invented price: ${path}`);
     assert.ok(html.includes("Price on request"), `Quote-based pricing: ${path}`);
@@ -161,19 +175,20 @@ for (const url of urls) {
   }
   if (lang !== "en") {
     assert.equal(html.includes("Production-Ready Platforms. Deployed Directly to Your Cloud."), false, path);
-    assert.ok(html.includes(`href="/${lang}/solutions/short-drama"`), path);
+    assert.ok(html.includes(`href="/${lang}/solutions/launch-micro-drama-platform"`), path);
   }
   assert.equal(html.includes("http://localhost:3000"), false, path);
   pages.push({ path, lang, title, canonical,
     family: html.match(/data-page-family="([^"]+)"/)?.[1],
+    englishPath,
     shared: html.includes('data-page-template="shared"'),
     imageCount: [...html.matchAll(/<img\b/g)].length,
     calculator: html.includes('type="range"'),
   });
 }
-for (const family of ["home", "ecommerce", "short-drama", "ott-streaming"]) {
-  const equivalents = pages.filter(page => page.family === family);
-  assert.equal(equivalents.length, 5, `Missing language version: ${family}`);
+for (const englishPath of ["/", ...new Set(movedRoutes.filter(([oldPath]) => oldPath !== "/solutions/more-platforms").map(([, newPath]) => newPath))]) {
+  const equivalents = pages.filter(page => page.englishPath === englishPath);
+  assert.equal(equivalents.length, 5, `Missing language version: ${englishPath}`);
   const english = equivalents.find(page => page.lang === "en");
   for (const page of equivalents) {
     assert.ok(page.shared, page.path);
@@ -204,11 +219,12 @@ for (const agent of ["Mozilla/5.0", "Googlebot"]) {
 for (const [oldPath, newPath] of movedRoutes) {
   assert.ok(urls.some(url => new URL(url).pathname === newPath), `Missing from sitemap: ${newPath}`);
   assert.ok(urls.every(url => new URL(url).pathname !== oldPath), `Old URL in sitemap: ${oldPath}`);
-  for (const prefix of ["", "/en"]) {
+  const prefixes = oldPath === "/solutions/more-platforms" ? ["", "/en"] : ["", "/en", "/es", "/de", "/fr", "/hi"];
+  for (const prefix of prefixes) {
     const response = await fetch(`${origin}${prefix}${oldPath}?campaign=test`, { redirect: "manual" });
     assert.equal(response.status, 308, prefix + oldPath);
     const target = new URL(response.headers.get("location"), origin);
-    assert.equal(target.pathname + target.search, `${newPath}?campaign=test`);
+    assert.equal(target.pathname + target.search, `${prefix === "/en" ? "" : prefix}${newPath}?campaign=test`);
   }
 }
 console.log(`Verified ${pages.length} canonical pages, localized server HTML, unique metadata, schema scope, 404s, and redirects.`);

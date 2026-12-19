@@ -1,12 +1,7 @@
-import { OTT_PATHS } from "@/lib/solution-paths";
 import { createLocalizer, englishMessage } from "@/lib/messages";
 import { getLocaleMessages } from "@/lib/locale-messages";
 
 import type { Language } from "@/types";
-import { FAMILY_PACKAGE, schemaPrice } from "@/lib/pricing-catalog";
-import { languageAlternates, localizedPath, SITE_URL } from "@/lib/site-config";
-import { LOCALIZED_OTT_SEO } from "@/lib/translations/seo";
-import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Pricing } from "@/components/sections/Pricing";
@@ -19,69 +14,16 @@ import { ArchitectureModule } from "@/components/sections/ArchitectureModule";
 import { ottPlatformModules } from "@/components/sections/streaming-architecture";
 import { StreamingRollout } from "@/components/sections/StreamingRollout";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { generateBreadcrumbSchema, generateFaqSchema, generateSoftwareSchema } from "@/lib/schema";
+import { landingMetadata, productPageSchemas } from "@/lib/localized-metadata";
 import { CINEMATIC_OTT_BASE_PRICING_TIERS, CINEMATIC_OTT_FAQS } from "@/lib/constants";
 
-const { title, description } = LOCALIZED_OTT_SEO.en;
-
-export const metadata: Metadata = {
-  title,
-  description,
-  keywords: [
-    "ott platform development company",
-    "video streaming app development",
-    "custom ott platform development",
-    "netflix clone app development",
-    "vod platform development",
-    "smart tv app development",
-    "white label ott platform",
-    "flutter streaming app",
-  ],
-  alternates: {
-    canonical: OTT_PATHS.platform,
-    languages: languageAlternates(OTT_PATHS.platform),
-  },
-  openGraph: {
-    title,
-    description,
-    url: OTT_PATHS.platform,
-    siteName: "Mechatron Lab Solutions",
-    locale: "en_US",
-    type: "website",
-    images: ["/showcase/microdrama-catalog.webp"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/showcase/microdrama-catalog.webp"],
-  },
-};
+export const metadata = landingMetadata("en", "ott-streaming");
 
 export default function OttStreamingSolutionPage({ language = "en" }: { language?: Language }) {
   const translateCopy = createLocalizer(language, getLocaleMessages(language));
 
-  const siteUrl = SITE_URL;
-  const pagePath = localizedPath(OTT_PATHS.platform, language);
+  const { breadcrumbSchema, faqSchema, softwareSchema } = productPageSchemas(language, "ott-streaming", "platform", CINEMATIC_OTT_FAQS);
 
-  const breadcrumbs = [
-    { name: translateCopy(englishMessage("ecommerce.home.70f8bb9")), item: language === "en" ? "/" : `/${language}` },
-    { name: translateCopy(englishMessage("ecommerce.solutions.05b004a")), item: "/solutions" },
-    { name: translateCopy(englishMessage("ott-streaming.cinematic.ott.platform.4474378")), item: pagePath },
-  ];
-
-  const breadcrumbSchema = generateBreadcrumbSchema(siteUrl, breadcrumbs);
-  const faqSchema = generateFaqSchema(translateCopy(CINEMATIC_OTT_FAQS));
-  const softwareSchema = generateSoftwareSchema({
-    name: translateCopy(englishMessage("ott-streaming.white.label.cinematic.ott.platform.web.mobil.9602d13")),
-    description:
-      translateCopy(englishMessage("ott-streaming.production.ready.white.label.ott.streaming.p.e97bc58")),
-    price: schemaPrice(FAMILY_PACKAGE["ott-streaming"]),
-    url: pagePath,
-    operatingSystem: "Android, iOS, Web, Smart TV",
-    applicationCategory: "MultimediaApplication",
-    siteUrl,
-  });
 
   return (
     <div data-page-family="ott-streaming" data-page-template="shared" className="min-h-screen flex flex-col bg-paper text-ink">
@@ -123,7 +65,7 @@ export default function OttStreamingSolutionPage({ language = "en" }: { language
           id="faq"
           title={translateCopy(englishMessage("ott-streaming.cinematic.ott.platform.questions.c701da0"))}
           intro={translateCopy(translateCopy(englishMessage("ott-streaming.clear.answers.on.video.cdn.bandwidth.economi.ddbdeae")))}
-          items={translateCopy(CINEMATIC_OTT_FAQS)}
+          items={CINEMATIC_OTT_FAQS}
         />
 
         {/* Closing Conversion Banner */}

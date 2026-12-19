@@ -1,6 +1,6 @@
 # Project handoff: Mechatron Lab Solutions
 
-Last updated: **2 December 2026** (Asia/Calcutta).
+Last updated: **19 December 2026** (Asia/Calcutta).
 
 This document records the recent decisions and verified implementation so another AI agent or IDE can continue without reconstructing the conversation. Paths below are relative to the repository root. Current source and the user's latest instructions take precedence over this dated snapshot.
 
@@ -10,10 +10,16 @@ This document records the recent decisions and verified implementation so anothe
 - The three primary product families are **Micro Drama**, **E-commerce**, and **OTT streaming**, with platform, app-only, and website-only packages. Five additional platforms were added on 22 November; see the dedicated section below.
 - The homepage prioritizes those families in that order.
 - Main production origin: `https://solutions.mechatronlab.com`. Origin selection is centralized in `src/lib/site-config.ts`; do not hardcode a preview hostname into SEO output.
-- Framework versions at this handoff: Next.js **16.3.8**, React **19.2.8**, Tailwind CSS **4**, TypeScript **5**.
+- Framework versions at this handoff: Next.js **16.5.3**, React **19.2.8**, Tailwind CSS **4**, TypeScript **5**.
 - Read relevant documentation in `node_modules/next/dist/docs/` before changing Next.js code. The generated instructions in root `AGENTS.md` must remain intact.
 - Recent standing user preference: **do not run a full build or start a new server** unless the user changes that instruction. Focused checks are fine. Do not start a server just to finish a small edit.
 - Preserve user changes. Check `git status` before editing; the user has been committing changes between messages.
+
+## Dependency security update — 19 December 2026
+
+- Upgraded Next.js and `eslint-config-next` from 16.3.8 to 16.5.3. The updated lockfile resolves Sharp 0.35.6 and its SemVer dependency 7.8.6.
+- `npm audit --omit=dev` reported zero vulnerabilities after the update. A subsequent non-forced `npm audit fix` updated vulnerable development-tool dependencies and reported zero vulnerabilities across the full dependency tree. All 27 tests, TypeScript and translation checks passed. No full build, server startup or deployment was performed.
+- The lead endpoint remains a public same-origin HTTP route. Further abuse protection is a separate task; the recommended approach is server-side origin and request validation with an endpoint-specific rate limit. An origin header alone cannot authenticate a non-browser client.
 
 ## Latest approved wording: launch timeline
 
@@ -137,7 +143,7 @@ Use route constants rather than scattering URL literals through components.
 
 - Micro Drama constants and aliases: `src/lib/short-drama-paths.ts`.
 - E-commerce and OTT constants and aliases: `src/lib/solution-paths.ts`.
-- Permanent redirects from old English solution URLs, including `/en` aliases: `next.config.ts`; also inspect `src/proxy.ts` before routing changes.
+- Permanent redirects from old solution URLs, including `/en` aliases and localized legacy slugs: `next.config.ts` uses `PRODUCT_REDIRECTS` from `src/lib/product-routes.ts`. Old translated URLs redirect to the matching translated `launch-` URL in the same language. Query parameters are preserved.
 - `/solutions/ott-video-streaming-development` redirects to the current OTT website page.
 - Do not reintroduce old URLs into English navigation, canonical URLs, sitemaps, or marketing links.
 - Do not remove legacy redirects simply because the new routes work.
@@ -146,19 +152,21 @@ Use route constants rather than scattering URL literals through components.
 ## Localization and commercial data
 
 - English routes live under `src/app/(english)/`; the route-group name is not part of the URL.
-- Localized routes live under `src/app/[locale]/`.
+- Localized routes live under `src/app/[locale]/`. The nine translated product routes use one validated `[slug]` route with static params for the four non-English languages.
 - Languages: English, Spanish, German, French, Hindi (`en`, `es`, `de`, `fr`, `hi`).
-- Fully routed localized landing families currently cover **home and the three complete platforms**, not every app-only, website-only, or blog page.
-- Localized platform paths retain their existing path names, for example `/es/solutions/short-drama`. This is intentional; English launch URLs map through `src/lib/site-config.ts`.
-- Unsupported localized content uses the existing English fallback behavior. Do not manufacture new translated routes without content and metadata.
+- Fully routed localized landing pages cover **home and all nine primary product packages** (platform, app, and website) in each of the five languages. For example, `/es/solutions/launch-micro-drama-platform` is the Spanish canonical URL; `/es/solutions/short-drama` permanently redirects there.
+- `src/lib/product-routes.ts` and `src/lib/site-config.ts` determine canonical, alternate, and internal links. `src/lib/localized-metadata.ts` derives product SEO and structured data from the same translated heading/description and pricing catalog. `StreamingOfferPage` and `EcommerceOfferPage` are shared by the six app/web offers in English and every supported locale.
+- The sitemap now lists **103 canonical URLs**, including 50 home/primary-product language variants. Blog, case study, catalog, additional business platform, and other untranslated pages use the existing explicit English fallback behavior.
 - Reuse shared page sections; do not create a simplified second experience per language.
 - Visible strings use `englishMessage(...)` and `useMessages()`/`createLocalizer(...)`. Add new keys to all four non-English dictionaries as well as English.
 - Use natural terminology in each language rather than mechanically replacing every instance with the English phrase "Micro Drama".
 - Shared document shell, website identity, and base metadata: `src/components/site/SiteDocument.tsx`.
 - Central pricing source: `src/lib/pricing-catalog.ts`; related mappings: `short-drama-offers.ts`, `ott-offers.ts`.
 - Do not hardcode prices in new marketing copy or schema; use the catalog helpers.
-- Currency defaults: English and Spanish USD; German and French EUR; Hindi INR. Manual choices are stored per language. See `src/lib/currency-preferences.ts`.
+- Currency defaults: English and Spanish USD; German and French EUR; Hindi INR. Manual choices are stored per language. Product Offer schema uses the locale's default catalog amount and currency; navbar prices and interpolated messages follow the selected currency. See `src/lib/currency-preferences.ts`.
 - Source code is an **optional commercial license**, not automatically included in every launch package. Preserve accurate pricing and ownership wording.
+- The December 19 localization migration aligns the launch-focused H1s, localized metadata titles/descriptions, and family-specific sharing images with the shared product offers. Existing English primary URLs remain canonical. All 60 legacy product redirect variants (including localized legacy app/web aliases) preserve their language and campaign parameters; `/en` aliases resolve to English without a prefix. The narrow-screen French navigation overflow was also corrected by using the compact mobile navigation until the desktop controls fit.
+- Verification: 27 automated tests pass, including all 45 product metadata/price/canonical combinations and all 60 legacy redirects with query parameters. Next route type generation, TypeScript, targeted lint, and translation validation passed. Offline rendering verified the 50 home/product language variants and 215 responsive checks without overflow. The HTTP integration suite has been updated for the new sitemap and redirects and should be run against the deployed release; no full build or new server was started.
 
 ## Marketing and design decisions to preserve
 

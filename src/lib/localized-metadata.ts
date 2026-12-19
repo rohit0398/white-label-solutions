@@ -1,36 +1,164 @@
 import type { Metadata } from "next";
-import { languageAlternates, localizedPath } from "@/lib/site-config";
-import { type LandingFamily, type LandingLocale } from "@/lib/site-config";
-import { SHORT_DRAMA_PATHS } from "@/lib/short-drama-paths";
-import { ECOMMERCE_PATHS, OTT_PATHS } from "@/lib/solution-paths";
-import { LOCALIZED_SEO, LOCALIZED_OTT_SEO, LOCALIZED_SHORT_DRAMA_SEO } from "@/lib/translations/seo";
+import type { Language } from "@/types";
+import { languageAlternates, localizedPath, SITE_URL, type LandingFamily } from "@/lib/site-config";
+import { PRODUCT_PATHS, type ProductFamily, type ProductOffer } from "@/lib/product-routes";
+import { createLocalizer, englishMessage, type MessageId } from "@/lib/messages";
+import { getLocaleMessages } from "@/lib/locale-messages";
+import { LOCALIZED_SEO, STREAMING_KEYWORDS } from "@/lib/translations/seo";
+import { FAMILY_PACKAGE, schemaPrice, type PackageId } from "@/lib/pricing-catalog";
+import { defaultCurrency } from "@/lib/currency-preferences";
+import { generateBreadcrumbSchema, generateFaqSchema, generateSoftwareSchema } from "@/lib/schema";
 
-const commerceSeo = {
-  es: { title: "Plataforma E-Commerce y Apps | Mechatron Lab", description: "Tienda online, apps iOS y Android y panel de gestión en tu nube. Plataforma e-commerce de marca blanca con pago único y sin reparto de ingresos." },
-  de: { title: "E-Commerce-Plattform und Apps | Mechatron Lab", description: "Onlineshop, iOS- und Android-Apps und zentrale Verwaltung in Ihrer Cloud. White-Label-Commerce mit einmaliger Bereitstellung ohne Umsatzbeteiligung." },
-  fr: { title: "Plateforme E-Commerce et Applications | Mechatron Lab", description: "Boutique web, applications iOS et Android et gestion centralisée dans votre cloud. E-commerce en marque blanche sans partage de revenus." },
-  hi: { title: "ई-कॉमर्स प्लेटफ़ॉर्म और मोबाइल ऐप | Mechatron Lab", description: "आपके क्लाउड पर ऑनलाइन स्टोर, iOS और Android ऐप तथा एडमिन पैनल। एक बार डिप्लॉयमेंट शुल्क दें और बिना आय साझा किए अपना ई-कॉमर्स चलाएँ।" },
+interface ProductCopy {
+  title: MessageId;
+  heading: MessageId;
+  description: MessageId;
+  image: string;
+  packageId: PackageId;
+  operatingSystem: string;
+  applicationCategory: string;
+}
+
+const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
+  "short-drama": {
+    platform: {
+      title: "Seo.microDrama.platform",
+      heading: "ShortDrama.top.platform.heading",
+      description: "ShortDrama.top.platform.intro",
+      image: "/showcase/ott-drama-app.jpg",
+      packageId: FAMILY_PACKAGE["short-drama"],
+      operatingSystem: "iOS, Android, Web, Cloud",
+      applicationCategory: "MultimediaApplication",
+    },
+    app: {
+      title: "Seo.microDrama.app",
+      heading: "ShortDrama.top.app.heading",
+      description: "ShortDrama.top.app.intro",
+      image: "/showcase/ott-drama-app.jpg",
+      packageId: "short-drama-app-launch",
+      operatingSystem: "iOS, Android",
+      applicationCategory: "EntertainmentApplication",
+    },
+    web: {
+      title: "Seo.microDrama.web",
+      heading: "ShortDrama.top.web.heading",
+      description: "ShortDrama.top.web.intro",
+      image: "/showcase/microdrama-web-player.webp",
+      packageId: "short-drama-web-launch",
+      operatingSystem: "Web, Mobile Safari, Mobile Chrome",
+      applicationCategory: "MultimediaApplication",
+    },
+  },
+  "ott-streaming": {
+    platform: {
+      title: "Seo.ott.platform",
+      heading: "OttOverview.platform.heading",
+      description: "OttOverview.platform.intro",
+      image: "/showcase/microdrama-catalog.webp",
+      packageId: FAMILY_PACKAGE["ott-streaming"],
+      operatingSystem: "Web, iOS, Android, Cloud",
+      applicationCategory: "MultimediaApplication",
+    },
+    app: {
+      title: "Seo.ott.app",
+      heading: "OttOverview.app.heading",
+      description: "OttOverview.app.intro",
+      image: "/showcase/microdrama-catalog.webp",
+      packageId: "cinematic-app-launch",
+      operatingSystem: "iOS, Android",
+      applicationCategory: "MultimediaApplication",
+    },
+    web: {
+      title: "Seo.ott.web",
+      heading: "OttOverview.web.heading",
+      description: "OttOverview.web.intro",
+      image: "/showcase/microdrama-web-genres.webp",
+      packageId: "cinematic-web-launch",
+      operatingSystem: "Web, macOS, Windows, Linux",
+      applicationCategory: "MultimediaApplication",
+    },
+  },
+  ecommerce: {
+    platform: {
+      title: "Seo.ecommerce.platform",
+      heading: "ecommerce.pre.built.e.commerce.store.mobile.apps.ready.f9105e8",
+      description: "EcommerceHero.platformIntro",
+      image: "/og-image.png",
+      packageId: FAMILY_PACKAGE.ecommerce,
+      operatingSystem: "Web, iOS, Android, Cloud",
+      applicationCategory: "BusinessApplication",
+    },
+    app: {
+      title: "Seo.ecommerce.app",
+      heading: "EcommerceHero.app.heading",
+      description: "EcommerceHero.app.intro",
+      image: "/og-image.png",
+      packageId: "app-launch",
+      operatingSystem: "iOS, Android",
+      applicationCategory: "ShoppingApplication",
+    },
+    web: {
+      title: "Seo.ecommerce.web",
+      heading: "EcommerceHero.web.heading",
+      description: "EcommerceHero.web.intro",
+      image: "/og-image.png",
+      packageId: "web-launch",
+      operatingSystem: "Web, Cloud",
+      applicationCategory: "BusinessApplication",
+    },
+  },
 };
 
-const familyPaths = {
-  home: "/",
-  ecommerce: ECOMMERCE_PATHS.platform,
-  "short-drama": SHORT_DRAMA_PATHS.platform,
-  "ott-streaming": OTT_PATHS.platform,
-} as const;
-
-export function landingMetadata(locale: LandingLocale, family: LandingFamily): Metadata {
-  const seo = family === "ott-streaming" ? LOCALIZED_OTT_SEO[locale]
-    : family === "short-drama" ? LOCALIZED_SHORT_DRAMA_SEO[locale] : LOCALIZED_SEO[locale];
-  const title = family === "ecommerce" ? commerceSeo[locale].title : seo.title;
-  const path = localizedPath(familyPaths[family], locale);
-  const description = family === "ecommerce" ? commerceSeo[locale].description : seo.description;
-  const image = family === "ott-streaming" ? "/showcase/microdrama-catalog.webp" : "/og-image.png";
+export function productCopy(language: Language, family: ProductFamily, offer: ProductOffer = "platform") {
+  const product = products[family][offer];
+  const t = createLocalizer(language, getLocaleMessages(language));
   return {
-    title, description, keywords: seo.keywords,
-    alternates: { canonical: path, languages: languageAlternates(familyPaths[family]) },
+    ...product,
+    title: t.format(product.title),
+    heading: t.format(product.heading),
+    description: t.format(product.description),
+    path: localizedPath(PRODUCT_PATHS[family][offer], language),
+  };
+}
+
+export function landingMetadata(language: Language, family: LandingFamily, offer: ProductOffer = "platform"): Metadata {
+  const seo = LOCALIZED_SEO[language];
+  const product = family === "home" ? undefined : productCopy(language, family, offer);
+  const { title, description } = product ?? seo;
+  const path = product?.path ?? localizedPath("/", language);
+  const image = product?.image ?? "/og-image.png";
+  const keywords = !product ? seo.keywords :
+    family === "short-drama" || family === "ott-streaming" ? [product.heading, ...STREAMING_KEYWORDS[family][language]] :
+    [product.heading, product.title];
+  return {
+    title, description, keywords,
+    alternates: { canonical: path, languages: languageAlternates(path) },
     openGraph: { type: "website", locale: seo.ogLocale, title, description, url: path, siteName: "Mechatron Lab Solutions", images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
+
+/** Use the same localized product text and default currency in the visible page and structured data. */
+export function productPageSchemas(language: Language, family: ProductFamily, offer: ProductOffer, faqs: { q: string; a: string }[]) {
+  const product = productCopy(language, family, offer);
+  const t = createLocalizer(language, getLocaleMessages(language));
+  const currency = defaultCurrency(language);
+  return {
+    breadcrumbSchema: generateBreadcrumbSchema(SITE_URL, [
+      { name: t(englishMessage("ecommerce.home.70f8bb9")), item: localizedPath("/", language) },
+      { name: t(englishMessage("ecommerce.solutions.05b004a")), item: "/solutions" },
+      { name: product.heading, item: product.path },
+    ]),
+    faqSchema: generateFaqSchema(t(faqs)),
+    softwareSchema: generateSoftwareSchema({
+      name: product.heading,
+      description: product.description,
+      price: schemaPrice(product.packageId, currency),
+      priceCurrency: currency,
+      url: product.path,
+      operatingSystem: product.operatingSystem,
+      applicationCategory: product.applicationCategory,
+    }),
   };
 }
 

@@ -5,7 +5,7 @@ import { ECOMMERCE_PATHS, OTT_PATHS } from "@/lib/solution-paths";
 import { SHORT_DRAMA_PATHS } from "@/lib/short-drama-paths";
 import { englishMessage } from "@/lib/messages";
 import { useMessages } from "@/components/site/useMessages";
-import { priceText } from "@/lib/pricing-catalog";
+import { displayPackagePrice, FAMILY_PACKAGE } from "@/lib/pricing-catalog";
 
 
 import { trackWhatsAppClick } from "@/lib/analytics";
@@ -23,7 +23,7 @@ export function Navbar() {
   const translateCopy = useMessages();
   const whatsappUrl = useContactWhatsApp();
 
-  const { openDemo, theme, toggleTheme, language } = useSite();
+  const { openDemo, theme, toggleTheme, language, currency } = useSite();
   const [open, setOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileCategory, setMobileCategory] = useState<"ecommerce" | "drama" | "ott">("ecommerce");
@@ -37,21 +37,21 @@ export function Navbar() {
       title: englishMessage("ecommerce.complete.e.commerce.store.513e59f"),
       desc: englishMessage("Navbar.next.js.storefront.flutter.apps.crm.fc8477c"),
       href: ECOMMERCE_PATHS.platform,
-      price: priceText(englishMessage("CompleteOttCallout..price.launch.6843b00")),
+      price: displayPackagePrice(FAMILY_PACKAGE.ecommerce, language, currency),
       group: "ecommerce",
     },
     {
       title: englishMessage("Footer.e.commerce.mobile.app.e48da2f"),
       desc: englishMessage("Navbar.native.ios.android.apps.with.flutter.6fa4704"),
       href: ECOMMERCE_PATHS.app,
-      price: priceText(englishMessage("HomePlatformsDeck..price.web.launch.b516fa1")),
+      price: displayPackagePrice("app-launch", language, currency),
       group: "ecommerce",
     },
     {
       title: englishMessage("Footer.e.commerce.website.e37a1d0"),
       desc: englishMessage("Navbar.web.storefront.operations.crm.1c4add5"),
       href: ECOMMERCE_PATHS.web,
-      price: priceText(englishMessage("HomePlatformsDeck..price.web.launch.b516fa1")),
+      price: displayPackagePrice("web-launch", language, currency),
       group: "ecommerce",
     },
 
@@ -60,21 +60,21 @@ export function Navbar() {
       title: englishMessage("ShortDrama.top.platform.title"),
       desc: englishMessage("Navbar.vertical.reels.apps.web.player.cms.ed6db0f"),
       href: SHORT_DRAMA_PATHS.platform,
-      price: priceText(englishMessage("CompleteOttCallout..price.launch.6843b00")),
+      price: displayPackagePrice(FAMILY_PACKAGE["short-drama"], language, currency),
       group: "drama",
     },
     {
       title: englishMessage("Footer.short.drama.mobile.app.96b0c6e"),
       desc: englishMessage("Navbar.native.9.16.apps.with.vip.passes.ads.c86a0f8"),
       href: SHORT_DRAMA_PATHS.app,
-      price: priceText(englishMessage("HomePlatformsDeck..price.web.launch.b516fa1")),
+      price: displayPackagePrice("short-drama-app-launch", language, currency),
       group: "drama",
     },
     {
       title: englishMessage("Footer.short.drama.website.486bf53"),
       desc: englishMessage("Navbar.mobile.first.9.16.web.player.cms.3794858"),
       href: SHORT_DRAMA_PATHS.web,
-      price: priceText(englishMessage("HomePlatformsDeck..price.web.launch.b516fa1")),
+      price: displayPackagePrice("short-drama-web-launch", language, currency),
       group: "drama",
     },
 
@@ -83,21 +83,21 @@ export function Navbar() {
       title: englishMessage("OttOverview.platform.title"),
       desc: englishMessage("Navbar.16.9.web.portal.mobile.apps.video.cms.c017d6a"),
       href: OTT_PATHS.platform,
-      price: priceText(englishMessage("CompleteOttCallout..price.launch.6843b00")),
+      price: displayPackagePrice(FAMILY_PACKAGE["ott-streaming"], language, currency),
       group: "ott",
     },
     {
       title: englishMessage("Footer.cinematic.ott.mobile.app.b41f93e"),
       desc: englishMessage("Navbar.16.9.streaming.apps.with.tv.casting.5a138f5"),
       href: OTT_PATHS.app,
-      price: priceText(englishMessage("HomePlatformsDeck..price.web.launch.b516fa1")),
+      price: displayPackagePrice("cinematic-app-launch", language, currency),
       group: "ott",
     },
     {
       title: englishMessage("Footer.cinematic.ott.website.43c6b97"),
       desc: englishMessage("Navbar.16.9.widescreen.portal.adaptive.hls.5e2efde"),
       href: OTT_PATHS.web,
-      price: priceText(englishMessage("HomePlatformsDeck..price.web.launch.b516fa1")),
+      price: displayPackagePrice("cinematic-web-launch", language, currency),
       group: "ott",
     },
   ];
@@ -118,11 +118,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
-      <div className="wrap-wide max-[359px]:px-3 h-16 flex items-center justify-between gap-2 sm:gap-6">
+      <div className="wrap-wide max-[380px]:px-3 h-16 flex items-center justify-between gap-2 max-[380px]:gap-1 md:gap-6">
         <Link
           href={homeHref}
           id="nav-home"
-          className="inline-flex items-center gap-2 sm:gap-2.5 hover:opacity-85 transition-opacity shrink-0 group"
+          className="inline-flex items-center gap-2 max-[380px]:gap-1 md:gap-2.5 hover:opacity-85 transition-opacity shrink-0 group"
         >
           <Image
             src="/brand/favicon.png"
@@ -130,17 +130,17 @@ export function Navbar() {
             alt="Mechatron Lab"
             width={28}
             height={28}
-            className="h-7 w-7 sm:h-6.5 sm:w-6.5 rounded-md object-contain shadow-2xs transition-transform duration-200 group-hover:scale-105 shrink-0"
+            className="h-7 w-7 max-[380px]:size-6 md:h-6.5 md:w-6.5 rounded-md object-contain shadow-2xs transition-transform duration-200 group-hover:scale-105 shrink-0"
           />
-          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-1.5 leading-tight">
-            <span className="text-[13px] sm:text-[15px] font-semibold tracking-tight text-ink leading-none">
+          <div className="flex flex-col md:flex-row md:items-center md:gap-1.5 leading-tight">
+            <span className="text-[13px] max-[380px]:text-xs md:text-[15px] font-semibold tracking-tight text-ink leading-none">
               Mechatron Lab
             </span>
-            <span className="text-[10px] sm:text-[15px] font-mono sm:font-normal tracking-wide sm:tracking-normal text-ink-3 uppercase sm:capitalize leading-none mt-1 sm:mt-0">{translateCopy(englishMessage("ecommerce.solutions.05b004a"))}</span>
+            <span className="text-[10px] md:text-[15px] font-mono md:font-normal tracking-wide md:tracking-normal text-ink-3 uppercase md:capitalize leading-none mt-1 md:mt-0">{translateCopy(englishMessage("ecommerce.solutions.05b004a"))}</span>
           </div>
         </Link>
 
-        <nav className="hidden sm:flex items-center gap-7 text-sm text-ink-2">
+        <nav className="hidden md:flex items-center gap-7 text-sm text-ink-2">
           {/* Solutions Dropdown */}
           <div
             className="relative"
@@ -260,13 +260,13 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 max-[380px]:gap-1 md:gap-2.5">
           {/* Theme Toggle (Dark ↔ Light) */}
           <button
             id="nav-theme-toggle"
             type="button"
             onClick={toggleTheme}
-            className="hidden sm:inline-flex h-8 w-8 items-center justify-center text-ink-2 hover:text-ink hover:bg-wash rounded-md border border-line hover:border-ink/40 transition-all duration-200 cursor-pointer active:scale-95 shrink-0"
+            className="hidden md:inline-flex h-8 w-8 items-center justify-center text-ink-2 hover:text-ink hover:bg-wash rounded-md border border-line hover:border-ink/40 transition-all duration-200 cursor-pointer active:scale-95 shrink-0"
             title={translateCopy(theme === "dark" ? englishMessage("Navbar.switch.to.light.theme.f90085f") : englishMessage("Navbar.switch.to.dark.theme.5ec71e4"))}
             aria-label={translateCopy(englishMessage("Navbar.toggle.color.theme.e4c72aa"))}
           >
@@ -299,7 +299,7 @@ export function Navbar() {
             id="nav-book-demo"
             size="sm"
             onClick={() => openDemo()}
-            className="max-[359px]:px-2 animate-pulse-ink hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 shrink-0 text-xs sm:text-sm font-medium"
+            className="max-[380px]:px-2 max-[380px]:text-[11px] animate-pulse-ink hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 shrink-0 text-xs md:text-sm font-medium"
           >
             {translateCopy(t.nav.bookDemo)}
           </Button>
@@ -309,7 +309,7 @@ export function Navbar() {
             id="nav-menu-toggle"
             type="button"
             onClick={() => setOpen(!open)}
-            className="sm:hidden h-8 w-8 inline-flex items-center justify-center text-ink-2 hover:text-ink hover:bg-wash rounded-md border border-line hover:border-ink/40 transition-all duration-200 cursor-pointer active:scale-90 shrink-0"
+            className="md:hidden h-8 w-8 inline-flex items-center justify-center text-ink-2 hover:text-ink hover:bg-wash rounded-md border border-line hover:border-ink/40 transition-all duration-200 cursor-pointer active:scale-90 shrink-0"
             aria-expanded={open}
             aria-label={translateCopy(englishMessage("Navbar.toggle.navigation.menu.461b06a"))}
           >
@@ -323,7 +323,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <nav id="nav-mobile" className="sm:hidden border-t border-line bg-paper/98 backdrop-blur-md max-h-[85vh] overflow-y-auto">
+        <nav id="nav-mobile" className="md:hidden border-t border-line bg-paper/98 backdrop-blur-md max-h-[85vh] overflow-y-auto">
           <div className="wrap-wide py-4 space-y-4">
             {/* Solutions Segmented Mobile Category Switcher */}
             <div className="space-y-2.5">

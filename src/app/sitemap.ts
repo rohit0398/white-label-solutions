@@ -1,5 +1,4 @@
-import { ECOMMERCE_PATHS, OTT_PATHS } from "@/lib/solution-paths";
-import { SHORT_DRAMA_PATHS } from "@/lib/short-drama-paths";
+import { PRODUCT_ROUTES } from "@/lib/product-routes";
 import type { MetadataRoute } from "next";
 import { ADDITIONAL_PLATFORM_PATHS } from "@/lib/additional-platform-paths";
 import { SITE_URL, LANGUAGES, LOCALIZED_PATHS, localizedPath, languageAlternates } from "@/lib/site-config";
@@ -14,15 +13,7 @@ const englishPaths = [
   "/compare/shopify-alternative",
   "/solutions",
   ...Object.values(ADDITIONAL_PLATFORM_PATHS),
-  ECOMMERCE_PATHS.web,
-  ECOMMERCE_PATHS.app,
-  ECOMMERCE_PATHS.platform,
-  OTT_PATHS.platform,
-  SHORT_DRAMA_PATHS.platform,
-  SHORT_DRAMA_PATHS.app,
-  SHORT_DRAMA_PATHS.web,
-  OTT_PATHS.web,
-  OTT_PATHS.app,
+  ...PRODUCT_ROUTES.map(route => route.path),
   CASE_STUDIES_PATH,
   ...Object.values(CASE_STUDIES).map(study => study.path),
   "/blog",

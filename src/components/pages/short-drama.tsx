@@ -2,10 +2,7 @@ import { createLocalizer, englishMessage } from "@/lib/messages";
 import { getLocaleMessages } from "@/lib/locale-messages";
 
 import type { Language } from "@/types";
-import { FAMILY_PACKAGE, schemaPrice } from "@/lib/pricing-catalog";
-import { SITE_URL, languageAlternates, localizedPath } from "@/lib/site-config";
 import { SHORT_DRAMA_PATHS } from "@/lib/short-drama-paths";
-import type { Metadata } from "next";
 import { SHORT_DRAMA_FAQS, SHORT_DRAMA_BASE_PRICING_TIERS } from "@/lib/constants";
 import { ShortDramaOverview } from "@/components/sections/ShortDramaOverview";
 import { SHORT_DRAMA_PACKAGES } from "@/lib/short-drama-offers";
@@ -18,72 +15,16 @@ import { Closing } from "@/components/sections/Closing";
 import { Section } from "@/components/ui/Section";
 import { ArchitectureModule } from "@/components/sections/ArchitectureModule";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { generateBreadcrumbSchema, generateFaqSchema, generateSoftwareSchema } from "@/lib/schema";
+import { landingMetadata, productPageSchemas } from "@/lib/localized-metadata";
 
-import { LOCALIZED_SHORT_DRAMA_SEO } from "@/lib/translations/seo";
 
-const { title, description } = LOCALIZED_SHORT_DRAMA_SEO.en;
-
-export const metadata: Metadata = {
-  title,
-  description,
-  keywords: [
-    "short drama app development company",
-    "short drama app development",
-    "vertical video streaming app development",
-    "reelshort clone app development",
-    "dramabox white label platform",
-    "micro drama app developers",
-    "short video drama app development",
-    "custom video streaming development",
-    "short drama platform",
-    "flutter video streaming app",
-  ],
-  alternates: {
-    canonical: SHORT_DRAMA_PATHS.platform,
-    languages: languageAlternates(SHORT_DRAMA_PATHS.platform),
-  },
-  openGraph: {
-    title,
-    description,
-    url: SHORT_DRAMA_PATHS.platform,
-    siteName: "Mechatron Lab Solutions",
-    locale: "en_US",
-    type: "website",
-    images: ["/showcase/ott-drama-app.jpg"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/showcase/ott-drama-app.jpg"],
-  },
-};
+export const metadata = landingMetadata("en", "short-drama");
 
 export default function ShortDramaPlatformPage({ language = "en" }: { language?: Language }) {
   const translateCopy = createLocalizer(language, getLocaleMessages(language));
 
-  const siteUrl = SITE_URL;
-  const pagePath = localizedPath(SHORT_DRAMA_PATHS.platform, language);
+  const { breadcrumbSchema, faqSchema, softwareSchema } = productPageSchemas(language, "short-drama", "platform", SHORT_DRAMA_FAQS);
 
-  const breadcrumbs = [
-    { name: translateCopy(englishMessage("ecommerce.home.70f8bb9")), item: language === "en" ? "/" : `/${language}` },
-    { name: translateCopy(englishMessage("ecommerce.solutions.05b004a")), item: "/solutions" },
-    { name: translateCopy(englishMessage("short-drama.short.drama.streaming.platform.cedf920")), item: pagePath },
-  ];
-
-  const breadcrumbSchema = generateBreadcrumbSchema(siteUrl, breadcrumbs);
-  const faqSchema = generateFaqSchema(translateCopy(SHORT_DRAMA_FAQS));
-  const softwareSchema = generateSoftwareSchema({
-    name: translateCopy(englishMessage("short-drama.white.label.9.16.short.drama.platform.apps.w.05ebd68")),
-    description:
-      translateCopy(englishMessage("short-drama.complete.white.label.9.16.vertical.short.dra.0dcb7d8")),
-    price: schemaPrice(FAMILY_PACKAGE["short-drama"]),
-    url: pagePath,
-    operatingSystem: "iOS, Android, Web, Cloud",
-    applicationCategory: "MultimediaApplication",
-    siteUrl,
-  });
 
   const modules = [
     {
@@ -188,7 +129,7 @@ export default function ShortDramaPlatformPage({ language = "en" }: { language?:
           id="faq"
           title={translateCopy(englishMessage("short-drama.short.drama.platform.questions.cf6373c"))}
           intro={translateCopy(translateCopy(englishMessage("short-drama.everything.you.need.to.know.about.app.publis.9d4992b")))}
-          items={translateCopy(SHORT_DRAMA_FAQS)}
+          items={SHORT_DRAMA_FAQS}
         />
 
         {/* Closing Conversion Banner */}
