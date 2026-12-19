@@ -13,7 +13,7 @@ test("additional platforms have unique indexable pages, quote-based schema, real
   const { SITE_URL } = loadTs("src/lib/site-config.ts", cache);
   const paths = new Set(sitemap().map(item => new URL(item.url).pathname));
   assert.equal(ADDITIONAL_PLATFORMS.length, 5);
-  assert.equal(sitemap().length, 79);
+  assert.equal(sitemap().length, 103);
   assert.ok(paths.has("/solutions"));
   assert.equal(paths.has("/solutions/more-platforms"), false);
   for (const field of ["id", "heading", "seoTitle", "description"]) {
@@ -271,17 +271,81 @@ test("one price change updates cards, text and schema inputs together", () => {
 
 test("language switching preserves supported paths and uses explicit English fallbacks", () => {
   const { localizedPath, languageAlternates } = loadTs("src/lib/site-config.ts");
-  assert.equal(localizedPath("/es/solutions/short-drama", "fr"), "/fr/solutions/short-drama");
+  assert.equal(localizedPath("/es/solutions/short-drama", "fr"), "/fr/solutions/launch-micro-drama-platform");
   assert.equal(localizedPath("/es/solutions/short-drama", "en"), "/solutions/launch-micro-drama-platform");
-  assert.equal(localizedPath("/solutions/launch-micro-drama-platform", "es"), "/es/solutions/short-drama");
+  assert.equal(localizedPath("/solutions/launch-micro-drama-platform", "es"), "/es/solutions/launch-micro-drama-platform");
   assert.equal(languageAlternates("/solutions/launch-micro-drama-platform")["x-default"], "/solutions/launch-micro-drama-platform");
   assert.equal(localizedPath("/hi/solutions/ecommerce", "en"), "/solutions/launch-ecommerce-platform");
-  assert.equal(localizedPath("/solutions/launch-ecommerce-platform", "hi"), "/hi/solutions/ecommerce");
+  assert.equal(localizedPath("/solutions/launch-ecommerce-platform", "hi"), "/hi/solutions/launch-ecommerce-platform");
   assert.equal(localizedPath("/fr/solutions/ott-streaming", "en"), "/solutions/launch-ott-streaming-platform");
-  assert.equal(localizedPath("/solutions/launch-ott-streaming-platform", "fr"), "/fr/solutions/ott-streaming");
+  assert.equal(localizedPath("/solutions/launch-ott-streaming-platform", "fr"), "/fr/solutions/launch-ott-streaming-platform");
+  assert.equal(localizedPath("/es/solutions/launch-micro-drama-app?campaign=test#pricing", "de"), "/de/solutions/launch-micro-drama-app?campaign=test#pricing");
+  assert.equal(localizedPath("/hi/solutions/ott-website-development#pricing", "hi"), "/hi/solutions/launch-ott-website#pricing");
   assert.equal(localizedPath("/blog/ecommerce-app-development", "de"), "/blog/ecommerce-app-development");
   assert.equal(localizedPath("/", "hi"), "/hi");
   assert.equal(languageAlternates("/solutions/ott-streaming")["x-default"], "/solutions/launch-ott-streaming-platform");
+});
+
+test("all nine product offers have five consistent canonical URLs, localized metadata, and catalog prices", () => {
+  const cache = new Map();
+  const { PRODUCT_ROUTES } = loadTs("src/lib/product-routes.ts", cache);
+  const { LANGUAGES, localizedPath, SITE_URL } = loadTs("src/lib/site-config.ts", cache);
+  const { landingMetadata, productCopy, productPageSchemas } = loadTs("src/lib/localized-metadata.ts", cache);
+  const { defaultCurrency } = loadTs("src/lib/currency-preferences.ts", cache);
+  const { packageAmount } = loadTs("src/lib/pricing-catalog.ts", cache);
+  const { resolveInitialPackage } = loadTs("src/lib/lead-interest.ts", cache);
+  const { default: sitemap } = loadTs("src/app/sitemap.ts", cache);
+  const entries = new Map(sitemap().map(entry => [entry.url, entry]));
+  const titles = new Set();
+  const descriptions = new Set();
+  assert.equal(PRODUCT_ROUTES.length, 9);
+  for (const route of PRODUCT_ROUTES) {
+    for (const language of LANGUAGES) {
+      const path = localizedPath(route.path, language);
+      assert.equal(path, (language === "en" ? "" : "/" + language) + route.path);
+      const copy = productCopy(language, route.family, route.offer);
+      const metadata = landingMetadata(language, route.family, route.offer);
+      const schema = productPageSchemas(language, route.family, route.offer, []).softwareSchema;
+      assert.equal(metadata.alternates.canonical, path);
+      assert.equal(metadata.openGraph.url, path);
+      assert.equal(metadata.description, copy.description);
+      assert.equal(schema.name, copy.heading);
+      assert.equal(schema.description, metadata.description);
+      assert.equal(schema.offers.url, SITE_URL + path);
+      assert.equal(schema.offers.priceCurrency, defaultCurrency(language));
+      assert.equal(Number(schema.offers.price), packageAmount(copy.packageId, defaultCurrency(language)));
+      assert.equal(resolveInitialPackage("launch", path), resolveInitialPackage("launch", route.path));
+      assert.equal(metadata.openGraph.images[0], landingMetadata("en", route.family, route.offer).openGraph.images[0]);
+      assert.ok(existsSync("public" + metadata.openGraph.images[0]));
+      assert.equal(titles.has(metadata.title), false, path);
+      assert.equal(descriptions.has(metadata.description), false, path);
+      titles.add(metadata.title);
+      descriptions.add(metadata.description);
+      const alternates = metadata.alternates.languages;
+      assert.equal(Object.keys(alternates).length, 6);
+      assert.equal(alternates["x-default"], route.path);
+      for (const alternate of LANGUAGES) assert.equal(alternates[alternate], localizedPath(route.path, alternate));
+      const entry = entries.get(SITE_URL + path);
+      assert.ok(entry, path);
+      assert.deepEqual(entry.alternates.languages, Object.fromEntries(Object.entries(alternates).map(([key, value]) => [key, SITE_URL + value])));
+      assert.equal(entries.has(SITE_URL + (language === "en" ? "" : "/" + language) + route.legacyPath), false);
+    }
+  }
+  assert.equal(titles.size, 45);
+});
+
+test("legacy product paths redirect directly to the equivalent language and preserve campaigns", async () => {
+  const { PRODUCT_REDIRECTS } = loadTs("src/lib/product-routes.ts");
+  const { LANGUAGES } = loadTs("src/lib/site-config.ts");
+  const { default: nextConfig } = loadTs("next.config.ts");
+  for (const { source, destination } of PRODUCT_REDIRECTS) {
+    for (const prefix of ["", ...LANGUAGES.map(language => "/" + language)]) {
+      const suffix = "?utm_source=campaign&ref=product";
+      const response = await unstable_getResponseFromNextConfig({ url: "https://example.com" + prefix + source + suffix, nextConfig });
+      assert.equal(response.status, 308, prefix + source);
+      assert.equal(response.headers.get("location"), "https://example.com" + (prefix === "/en" ? "" : prefix) + destination + suffix);
+    }
+  }
 });
 
 test("micro drama launch paths select their corresponding contact package", () => {

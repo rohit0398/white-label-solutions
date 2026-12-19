@@ -1,6 +1,7 @@
 import english from "@/lib/messages/en.json";
-import type { Language } from "@/types";
+import type { Currency, Language } from "@/types";
 import { priceText } from "@/lib/pricing-catalog";
+import { defaultCurrency } from "@/lib/currency-preferences";
 
 export type MessageId = keyof typeof english;
 export type MessageTable = Partial<Record<MessageId, string>>;
@@ -27,19 +28,19 @@ const patterns = Object.entries(english).flatMap(([id, source]) => {
 });
 
 /** Render complete messages, with commercial prices supplied only by the price catalog. */
-export function createLocalizer(language: Language, messages: MessageTable): Localizer {
+export function createLocalizer(language: Language, messages: MessageTable, currency: Currency = defaultCurrency(language)): Localizer {
   const read = (id: MessageId) => {
     const value = language === "en" ? englishMessage(id) : messages[id];
     if (typeof value !== "string" || !value.trim()) throw new Error(`Missing ${language} message: ${id}`);
     return value;
   };
-  const format = (id: MessageId, values: Variables = {}): string => priceText(read(id), language)
+  const format = (id: MessageId, values: Variables = {}): string => priceText(read(id), language, currency)
     .replace(/\{(value\d+)\}/g, (_match, name: string) => {
       if (!(name in values)) throw new Error(`Missing variable ${name} for ${id}`);
       return translate(String(values[name]));
     });
   const translate = (text: string): string => {
-    if (language === "en") return text;
+    if (language === "en" && currency === "USD") return priceText(text, language, currency);
     const source = normalize(text), id = ids.get(source);
     const prefix = text.match(/^\s*/)?.[0] || "", suffix = text.match(/\s*$/)?.[0] || "";
     if (id) return prefix + format(id) + suffix;

@@ -13,7 +13,7 @@ import { Globe, ChevronDown, Check } from "lucide-react";
 export function LanguageSwitcher() {
   const translateCopy = useMessages();
 
-  const { language } = useSite();
+  const { language, setLanguage } = useSite();
   const pathname = usePathname();
   const ui = INTERFACE_COPY[language];
   const [open, setOpen] = useState(false);
@@ -88,8 +88,12 @@ export function LanguageSwitcher() {
                 hrefLang={l.code}
                 lang={l.code}
                 aria-current={isSelected ? "page" : undefined}
-                onClick={() => {
+                onClick={(event) => {
                   setOpen(false);
+                  if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && (window.location.search || window.location.hash)) {
+                    event.preventDefault();
+                    setLanguage(l.code);
+                  }
                 }}
                 className={`w-full min-h-11 flex items-center justify-between px-2.5 py-2 text-xs rounded-lg transition-colors cursor-pointer text-left md:min-h-9 ${
                   isSelected

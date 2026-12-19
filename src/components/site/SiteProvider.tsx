@@ -90,7 +90,7 @@ export function SiteProvider({
   const toggleTheme = useCallback(() => setTheme(theme === "dark" ? "light" : "dark"), [theme, setTheme]);
   const setCurrency = useCallback((value: Currency) => writePreference(currencyPreferenceKey(language), value), [language]);
   const setLanguage = useCallback((value: Language) => {
-    window.location.assign(localizedPath(pathname || "/", value));
+    window.location.assign(localizedPath((pathname || "/") + window.location.search + window.location.hash, value));
   }, [pathname]);
 
   const openDemo = useCallback((tierId: string = "launch") => setDemoTier(tierId), []);

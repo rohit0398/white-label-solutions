@@ -492,14 +492,14 @@ const PRICES = {
 export type PackageId = keyof typeof PRICES;
 export function packagePrices(id: PackageId): PricingTier["prices"] { return PRICES[id]; }
 export function packageAmount(id: PackageId, currency: Currency = "USD") { return PRICES[id][currency].amount; }
-export function schemaPrice(id: PackageId) { return packageAmount(id).toFixed(2); }
+export function schemaPrice(id: PackageId, currency: Currency = "USD") { return packageAmount(id, currency).toFixed(2); }
 export const FAMILY_PACKAGE = { home: "launch", ecommerce: "launch", "short-drama": "short-drama-base", "ott-streaming": "cinematic-base" } as const;
 export function displayPackagePrice(id: PackageId, locale: string, currency: Currency = "USD") { return new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(packageAmount(id, currency)); }
 
 /** Interpolate explicit package placeholders in translated and English copy. */
-export function priceText(text: string, locale = "en") {
+export function priceText(text: string, locale = "en", currency: Currency = "USD") {
   return text.replace(/\{price:([^}]+)\}/g, (_match, id: string) => {
     if (!Object.hasOwn(PRICES, id)) throw new Error("Unknown price placeholder: " + id);
-    return displayPackagePrice(id as PackageId, locale);
+    return displayPackagePrice(id as PackageId, locale, currency);
   });
 }

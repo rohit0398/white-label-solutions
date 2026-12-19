@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/site-config";
+import type { Currency } from "@/types";
 
 export interface BreadcrumbItem {
   name: string;
@@ -37,6 +38,7 @@ export interface SoftwareSchemaOptions {
   name: string;
   description: string;
   price: string;
+  priceCurrency?: Currency;
   url: string;
   operatingSystem?: string;
   applicationCategory?: string;
@@ -47,6 +49,7 @@ export function generateSoftwareSchema({
   name,
   description,
   price,
+  priceCurrency = "USD",
   url,
   operatingSystem = "iOS, Android, Web, Cloud",
   applicationCategory = "BusinessApplication",
@@ -63,7 +66,7 @@ export function generateSoftwareSchema({
     offers: {
       "@type": "Offer",
       price: price.replace(/[^0-9.]/g, ""),
-      priceCurrency: "USD",
+      priceCurrency,
       availability: "https://schema.org/InStock",
       url: fullUrl,
     },
@@ -71,8 +74,6 @@ export function generateSoftwareSchema({
       "@type": ["Organization", "ProfessionalService"],
       name: "Mechatron Lab Solutions",
       url: siteUrl,
-      description:
-        "Software development company and engineering agency specializing in custom OTT video streaming platforms, 9:16 short-drama apps, and white-label e-commerce architectures.",
     },
   };
 }
