@@ -15,6 +15,7 @@ import Link from "@/components/ui/LocalizedLink";
 import { usePathname } from "next/navigation";
 import { LeadSubmissionError, submitLead } from "@/lib/submit-lead";
 import { validateLeadFields, type LeadFieldErrors } from "@/lib/lead-validation";
+import { readDemoTimeZone } from "@/lib/demo-timezone";
 import { LeadFieldWarning, LeadFormWarning, leadSubmissionMessage } from "@/components/site/LeadFormWarnings";
 import { DemoTimePicker } from "@/components/site/DemoTimePicker";
 import { BRAND } from "@/lib/constants";
@@ -68,6 +69,7 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<LeadFieldErrors>({});
+  const [demoTimeZone] = useState(() => readDemoTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone) ?? "UTC");
   const submittingRef = React.useRef(false);
   const [showDetails, setShowDetails] = useState(christmasInquiry);
   const [form, setForm] = useState({
@@ -108,6 +110,7 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
         company: form.company,
         message: form.message.trim() || undefined,
         preferredDemoTime: form.preferredDemoTime || undefined,
+        preferredDemoTimeZone: form.preferredDemoTime ? demoTimeZone : undefined,
         package: selectedPackage,
         honeypot: form.honeypot,
       };
@@ -300,6 +303,7 @@ export function LeadModal({ onClose, selectedTierId = "launch" }: LeadModalProps
 
               <DemoTimePicker
                 value={form.preferredDemoTime}
+                timeZone={demoTimeZone}
                 onChange={preferredDemoTime => {
                   setForm(prev => ({ ...prev, preferredDemoTime }));
                   setFieldErrors(prev => ({ ...prev, preferredDemoTime: undefined }));

@@ -4,6 +4,7 @@ import type { Language } from "@/types";
 import { FAQS } from "@/lib/constants";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { StreamingFeatures } from "@/components/sections/StreamingFeatures";
 import { Hero } from "@/components/sections/Hero";
 import { TechStackStrip } from "@/components/sections/TechStackStrip";
 import { EcommerceArchitecture } from "@/components/sections/EcommerceArchitecture";
@@ -45,9 +46,8 @@ export default function EcommerceSolutionPillarPage({ language = "en" }: { langu
           headline={translateCopy(englishMessage("ecommerce.pre.built.e.commerce.store.mobile.apps.ready.f9105e8"))}
           subtitle={translateCopy(englishMessage("EcommerceHero.platformIntro"))}
           anchors={[
-            { label: englishMessage("EcommerceProof.title"), href: "#work" },
-            { label: englishMessage("ShortDrama.top.included"), href: "#architecture" },
-            { label: englishMessage("ShortDrama.top.pricing"), href: "#pricing" },
+            { label: englishMessage("ShortDrama.top.production"), href: "#architecture" },
+            { label: englishMessage("CommerceHero.live"), href: "#work" },
           ]}
         />
         <EcommerceProof />
@@ -58,6 +58,7 @@ export default function EcommerceSolutionPillarPage({ language = "en" }: { langu
           subheadline={englishMessage("constants.deployment.to.your.aws.google.cloud.or.azure.98716f6")}
         />
         <EcommerceArchitecture />
+        <StreamingFeatures family="ecommerce" offer={"platform"} />
         <EcommerceRollout offer="all" />
         <Pricing index="" intro={englishMessage("EcommercePricing.intro")} hideCalculator>
           <Link href="/compare/shopify-alternative" className="text-sm font-medium underline underline-offset-4">

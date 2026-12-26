@@ -5,6 +5,7 @@ import { OTT_PACKAGES } from "@/lib/ott-offers";
 import { CHRISTMAS_OFFER_PACKAGE } from "@/lib/christmas-offer";
 import { deliveryRequestFailure, reportLeadIssue, sendTelegram, type DeliveryOutcome } from "@/lib/lead-delivery-alert";
 import { LEAD_LIMITS, validateLeadFields, type LeadFieldCode, type LeadFieldErrors } from "@/lib/lead-validation";
+import { formatDemoTimeForNotification, readDemoTimeZone } from "@/lib/demo-timezone";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import dns from "node:dns";
@@ -120,8 +121,10 @@ export async function POST(request: Request) {
     const rawNotes = typeof body.message === "string" ? body.message.trim() : "";
     const notes = rawNotes.length <= LEAD_LIMITS.message ? rawNotes : submittedText(rawNotes, LEAD_LIMITS.message);
     const preferredTime = submittedText(body.preferredDemoTime, 40);
+    const preferredTimeZone = preferredTime ? readDemoTimeZone(body.preferredDemoTimeZone) : undefined;
     fields = [["Name", name], ["Email", email], ["Phone/WhatsApp", phone], ["Company", company], ["Notes", notes]];
     if (preferredTime) fields.push(["Preferred demo time", preferredTime]);
+    if (preferredTimeZone) fields.push(["Customer time zone", preferredTimeZone]);
     fields = fields.filter(([, value]) => value.length > 0);
 
     const fieldErrors = validateLeadFields(body);
@@ -137,6 +140,7 @@ export async function POST(request: Request) {
       ["Company", company || "Not provided"], ["Package", packageLabel],
     ];
     if (preferredTime) leadFields.push(["Preferred demo time (UTC)", preferredTime.slice(0, 16).replace("T", " ")]);
+    if (preferredTimeZone) leadFields.push(["Preferred demo time (customer local)", formatDemoTimeForNotification(preferredTime, preferredTimeZone)]);
     if (notes) leadFields.push(["Notes", notes]);
     const cleanPhone = phone.replace(/[^0-9]/g, "");
     const telegramText = [

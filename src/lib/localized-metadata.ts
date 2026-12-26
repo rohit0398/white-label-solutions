@@ -24,7 +24,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     platform: {
       title: "Seo.microDrama.platform",
       heading: "ShortDrama.top.platform.heading",
-      description: "ShortDrama.top.platform.intro",
+      description: "Seo.microDrama.platformDescription",
       image: "/showcase/ott-drama-app.jpg",
       packageId: FAMILY_PACKAGE["short-drama"],
       operatingSystem: "iOS, Android, Web, Cloud",
@@ -33,7 +33,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     app: {
       title: "Seo.microDrama.app",
       heading: "ShortDrama.top.app.heading",
-      description: "ShortDrama.top.app.intro",
+      description: "Seo.microDrama.appDescription",
       image: "/showcase/ott-drama-app.jpg",
       packageId: "short-drama-app-launch",
       operatingSystem: "iOS, Android",
@@ -42,7 +42,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     web: {
       title: "Seo.microDrama.web",
       heading: "ShortDrama.top.web.heading",
-      description: "ShortDrama.top.web.intro",
+      description: "Seo.microDrama.webDescription",
       image: "/showcase/microdrama-web-player.webp",
       packageId: "short-drama-web-launch",
       operatingSystem: "Web, Mobile Safari, Mobile Chrome",
@@ -53,7 +53,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     platform: {
       title: "Seo.ott.platform",
       heading: "OttOverview.platform.heading",
-      description: "OttOverview.platform.intro",
+      description: "Seo.ott.platformDescription",
       image: "/showcase/microdrama-catalog.webp",
       packageId: FAMILY_PACKAGE["ott-streaming"],
       operatingSystem: "Web, iOS, Android, Cloud",
@@ -62,7 +62,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     app: {
       title: "Seo.ott.app",
       heading: "OttOverview.app.heading",
-      description: "OttOverview.app.intro",
+      description: "Seo.ott.appDescription",
       image: "/showcase/microdrama-catalog.webp",
       packageId: "cinematic-app-launch",
       operatingSystem: "iOS, Android",
@@ -71,7 +71,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     web: {
       title: "Seo.ott.web",
       heading: "OttOverview.web.heading",
-      description: "OttOverview.web.intro",
+      description: "Seo.ott.webDescription",
       image: "/showcase/microdrama-web-genres.webp",
       packageId: "cinematic-web-launch",
       operatingSystem: "Web, macOS, Windows, Linux",
@@ -82,7 +82,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     platform: {
       title: "Seo.ecommerce.platform",
       heading: "ecommerce.pre.built.e.commerce.store.mobile.apps.ready.f9105e8",
-      description: "EcommerceHero.platformIntro",
+      description: "Seo.ecommerce.platformDescription",
       image: "/og-image.png",
       packageId: FAMILY_PACKAGE.ecommerce,
       operatingSystem: "Web, iOS, Android, Cloud",
@@ -91,7 +91,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     app: {
       title: "Seo.ecommerce.app",
       heading: "EcommerceHero.app.heading",
-      description: "EcommerceHero.app.intro",
+      description: "Seo.ecommerce.appDescription",
       image: "/og-image.png",
       packageId: "app-launch",
       operatingSystem: "iOS, Android",
@@ -100,7 +100,7 @@ const products: Record<ProductFamily, Record<ProductOffer, ProductCopy>> = {
     web: {
       title: "Seo.ecommerce.web",
       heading: "EcommerceHero.web.heading",
-      description: "EcommerceHero.web.intro",
+      description: "Seo.ecommerce.webDescription",
       image: "/og-image.png",
       packageId: "web-launch",
       operatingSystem: "Web, Cloud",
@@ -138,7 +138,7 @@ export function landingMetadata(language: Language, family: LandingFamily, offer
   };
 }
 
-/** Use the same localized product text and default currency in the visible page and structured data. */
+/** Match structured data to the localized metadata and the offer's default currency. */
 export function productPageSchemas(language: Language, family: ProductFamily, offer: ProductOffer, faqs: { q: string; a: string }[]) {
   const product = productCopy(language, family, offer);
   const t = createLocalizer(language, getLocaleMessages(language));

@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
+import { StreamingFeatures } from "@/components/sections/StreamingFeatures";
 import { OttOverview } from "@/components/sections/OttOverview";
 import { OTT_PACKAGES } from "@/lib/ott-offers";
 import { Closing } from "@/components/sections/Closing";
@@ -49,6 +50,7 @@ export default function OttStreamingSolutionPage({ language = "en" }: { language
           </div>
         </Section>
 
+        <StreamingFeatures family="ott-streaming" offer="platform" />
         <StreamingRollout family="ott" offer="platform" />
 
         {/* Dedicated Base Pricing ($4,999 / $1,999 / $20/hr) */}

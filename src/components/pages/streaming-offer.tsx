@@ -7,6 +7,7 @@ import {
   CINEMATIC_OTT_APP_PRICING_TIERS, CINEMATIC_OTT_WEB_PRICING_TIERS,
 } from "@/lib/constants";
 import { ShortDramaOverview } from "@/components/sections/ShortDramaOverview";
+import { StreamingFeatures } from "@/components/sections/StreamingFeatures";
 import { OttOverview } from "@/components/sections/OttOverview";
 import { SHORT_DRAMA_PACKAGES } from "@/lib/short-drama-offers";
 import { OTT_PACKAGES } from "@/lib/ott-offers";
@@ -78,6 +79,7 @@ export default function StreamingOfferPage({ language = "en", family, offer }: {
           <ArchitectureModule heading="h2" {...page.module} />
         </Section>
         <OttCmsShowcase ott={!microDrama} />
+        <StreamingFeatures family={family} offer={offer} />
         <StreamingRollout family={microDrama ? "short-drama" : "ott"} offer={offer} />
         {microDrama ? <CompleteShortDramaCallout /> : <CompleteOttCallout />}
         <Pricing title={pricingTitle} intro={pricingIntro} tiers={page.tiers} hideCalculator />

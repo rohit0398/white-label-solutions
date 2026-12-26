@@ -5,8 +5,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useMessages } from "@/components/site/useMessages";
 import { englishMessage } from "@/lib/messages";
+import type { ShortDramaOffer } from "@/lib/short-drama-offers";
 
-export function ShortDramaClientMilestone() {
+export function ShortDramaClientMilestone({ offer }: { offer: ShortDramaOffer }) {
   const t = useMessages();
   const artworkRef = useRef<HTMLAnchorElement>(null);
   const [highlighted, setHighlighted] = useState(false);
@@ -32,11 +33,18 @@ export function ShortDramaClientMilestone() {
     >
       <div className="wrap-wide grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_10rem] sm:gap-8 lg:grid-cols-[minmax(0,1fr)_12rem]">
         <div>
+          <p className="mb-3 flex items-center gap-2 text-sm font-medium text-accent">
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-accent" />
+            {t(englishMessage("ShortDrama.clientMilestone.live"))}
+          </p>
           <h2 id="short-drama-client-milestone" className="max-w-[26ch] text-[clamp(1.875rem,5vw,3rem)] leading-[1.1] font-semibold tracking-tight text-ink">
             {t(englishMessage("ShortDrama.clientMilestone.heading"))}
           </h2>
           <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink-2 sm:mt-4 sm:text-lg">
             {t(englishMessage("ShortDrama.clientMilestone.description"))}
+          </p>
+          <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink sm:text-base">
+            {t.format(`ShortDrama.clientMilestone.${offer}`)}
           </p>
         </div>
         <a

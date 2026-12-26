@@ -61,9 +61,8 @@ const content = {
 } as const;
 
 const quickLinks = [
-  { href: "#ott-preview", label: englishMessage("OttOverview.preview") },
-  { href: "#ott-engineering", label: englishMessage("TechStackStrip.modern.engineering.stack.4f4abf1") },
-  { href: "#pricing", label: englishMessage("ShortDrama.top.pricing") },
+  { href: "#rollout", label: englishMessage("ShortDrama.top.production") },
+  { href: "#ott-engineering", label: englishMessage("OttOverview.scale") },
 ];
 
 const standardPlayback = {

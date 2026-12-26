@@ -15,6 +15,26 @@ This document records the recent decisions and verified implementation so anothe
 - Recent standing user preference: **do not run a full build or start a new server** unless the user changes that instruction. Focused checks are fine. Do not start a server just to finish a small edit.
 - Preserve user changes. Check `git status` before editing; the user has been committing changes between messages.
 
+## E-commerce shared features and copy
+
+- All three e-commerce pages use the existing Hero and the shared StreamingFeatures tabs with family="ecommerce". Feature groups vary by package. App-only shows accounts/notifications instead of warehouse operations.
+- Visible introductions use EcommerceHero keys. SEO, Open Graph, Twitter and software schema use separate Seo.ecommerce.*Description keys in all five languages.
+- Hero links read “Production-ready codebase” and “Live stores available”. Source code, B2B and custom connectors are available on request. Preserve the central pricing catalog.
+
+## OTT and Micro Drama streaming pages
+
+- All six streaming packages use `StreamingHero` and `src/components/sections/StreamingFeatures.tsx`. The feature tabs follow the admin gallery and precede the rollout. Offer-specific items distinguish web checkout from mobile billing and downloads. Use the same tab UI and keyboard behavior for both families.
+- OTT uses `OttOverview.{offer}.intro` for visible copy and `Seo.ott.{offer}Description` for metadata, social previews and software schema. Keep all five languages in sync under `OttFeatures.*`. Use “Tested with thousands of users” for OTT. Keep the Micro Drama scale figure specific to that product.
+- The OTT gallery uses the labeled MicroDrama sample dashboard. Mobile casting depends on compatible receivers. Dedicated TV apps, live feeds and advanced DRM require separate quotes.
+
+## Micro Drama feature sections
+
+- All three Micro Drama offers use `ShortDrama.top.{offer}.intro` for the visible hero and `Seo.microDrama.{offer}Description` for metadata, social previews and software schema. Keep the production-ready codebase and 5M+ user testing claims in the hero links to avoid repeating them in the introduction. The client download milestone is a separate metric.
+
+- Keep Micro Drama feature translations under `ShortDrama.features.*` for all five languages.
+- Five keyboard-accessible tabs cover viewing, VIP and payments, publishing, audience and analytics, and streaming/security. Coin wallets and pay per episode appear inside VIP and payments with individual “Available on request” labels. Keep the tab free of separate pricing text and quote buttons. The client requirements sheet is proposal-specific.
+- The three Micro Drama admin galleries include the dashboard sample and a full-size preview link. The two Micro Drama hero links reuse the heading shimmer. Viewing reports link to the existing admin panel at `#video-cms`. Only offers with mobile apps show MoEngage and Adjust inside Audience & analytics. Keep sample figures identified as demo data.
+
 ## Dependency security update — 19 December 2026
 
 - Upgraded Next.js and `eslint-config-next` from 16.3.8 to 16.5.3. The updated lockfile resolves Sharp 0.35.6 and its SemVer dependency 7.8.6.
@@ -49,7 +69,7 @@ The user explicitly rejected **"Estimated setup"** and rejected adding smaller s
 
 - The shared homepage hero shows ornaments, looping snowfall, and a small interactive snowman and tree by default. Set `CHRISTMAS_EFFECTS_ENABLED=false` in the deployment environment and redeploy to turn it off.
 - `src/components/sections/ChristmasEffects.tsx` gates the hero snowfall and the self-contained `ChristmasScene`. The snowman and tree stay fixed in the lower-left corner on the homepage and respect reduced-motion preferences.
-- The demo modal shows only valid UTC slots, at least one hour and up to 15 days ahead. Weekday times run every half hour from 14:30 to 22:00. Saturdays and Sundays offer 18:00, 18:30, and 19:00 UTC. The lead API validates the same slots and meetings are confirmed manually.
+- The demo modal detects the visitor's device time zone when opened and displays the available appointments grouped by local calendar date. The zone is named in the field and dropdown, including local offset on the selected time. `src/lib/demo-timezone.ts` converts the canonical slots with `Intl.DateTimeFormat`, including midnight and daylight-saving transitions. The existing meeting availability remains 14:30–22:00 UTC on weekdays, 18:00/18:30/19:00 UTC on weekends, at least one hour and up to 15 days ahead. The API validates the original UTC timestamp and includes both UTC and the customer's local appointment in notifications when a valid time zone is supplied. Meetings are confirmed manually. Local time labels are translated in all five languages.
 - The limited-time Christmas offer is enabled by default and lazy-loads at least 15 seconds after page load. It offers a discount of up to US$1,000 on a suite with a source code license and opens an offer-specific quote inquiry. The homepage snowman and tree reopen the offer on demand. The six-hour cooldown applies to automatic displays. Set `CHRISTMAS_OFFER_ENABLED=false` and redeploy to hide it separately from the homepage animation.
 - The offer card lists 7 January 2027 as the final day. The date is configured in `src/lib/christmas-offer.ts` and localized in the popup.
 
@@ -333,7 +353,7 @@ Verification:
 
 ## Micro Drama client milestone
 
-- `ShortDramaOverview` shows the approved **5M+ downloads on Google Play** client proof point below the live demo on the platform and mobile app pages. The supporting sentence attributes the short drama app build to our team for an unnamed entertainment client.
+- All three Micro Drama offers show the approved client app milestone below the demo. The 5M+ Google Play downloads figure is attributed to an unnamed client’s mobile app, with a package-specific prelaunch review example. It is not a user count or load-test result.
 - `ShortDramaClientMilestone` shows only the **50L+ Downloads** crop from Google Play (`public/showcase/play-download-milestone.webp`, 198 × 98, 1,596 bytes). The translated heading conveys the same metric, so the image uses empty alt text. The image loads lazily and its frame pulses twice on first view, respecting reduced motion and forced colors.
 - Keep the app and publisher unnamed in public images, filenames, page copy, and accessibility text. The card uses the generic **View on Google Play** label, with the requested store address used only as the link destination. It opens in a new tab and uses `nofollow`. The arrow moves on hover or keyboard focus when motion is enabled. The previous identifying crop was removed from `public`.
 - This client app is separate from the public MicroDrama demo and the existing case study. The shared platform page localizes the milestone, including **50 lakh** in Hindi.

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { useMessages } from "@/components/site/useMessages";
 import Link from "@/components/ui/LocalizedLink";
 import { Screenshot } from "@/components/ui/Screenshot";
@@ -12,7 +12,7 @@ export interface ArchitectureModuleContent {
   title: string;
   intro: string;
   points: readonly string[];
-  images: readonly { src: string; alt: string }[];
+  images: readonly { src: string; alt: string; fullSizeLabel?: string }[];
   portrait?: boolean;
   galleryLabel?: string;
   imageNote?: string;
@@ -29,6 +29,7 @@ export function ArchitectureModule({
 }: ArchitectureModuleProps) {
   const translate = useMessages();
   const [firstImage] = images;
+  const preview = images.find(image => image.fullSizeLabel);
 
   return (
     <div id={id} className={cn(
@@ -65,6 +66,12 @@ export function ArchitectureModule({
             </li>
           ))}
         </ul>
+        {preview?.fullSizeLabel && (
+          <a href={preview.src} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline">
+            {translate(preview.fullSizeLabel)}
+            <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+          </a>
+        )}
         {link && (
           <Link href={link.href} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline">
             {link.label}
