@@ -77,9 +77,8 @@ export function ShortDramaOverview({ offer }: { offer: ShortDramaOffer }) {
   const content = OFFER_CONTENT[offer];
   const featuresLabel = t(englishMessage("ShortDrama.top.stack.features"));
   const quickLinks = [
-    { href: "#live-demo", label: englishMessage("short-drama.live.test.build.c215c43") },
-    { href: "#short-drama-features", label: englishMessage("TechStackStrip.modern.engineering.stack.4f4abf1") },
-    { href: "#pricing", label: englishMessage("ShortDrama.top.pricing") },
+    { href: "#short-drama-client-milestone", label: englishMessage("ShortDrama.top.production") },
+    { href: "#short-drama-features", label: englishMessage("ShortDrama.top.scale") },
   ];
 
   return (
@@ -112,7 +111,7 @@ export function ShortDramaOverview({ offer }: { offer: ShortDramaOffer }) {
         )}
       </ShortDramaLiveAccess>
 
-      {offer !== "web" && <ShortDramaClientMilestone />}
+      <ShortDramaClientMilestone offer={offer} />
 
       <TechStackStrip
         id="short-drama-features"

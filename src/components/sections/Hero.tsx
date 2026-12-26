@@ -135,7 +135,7 @@ export function Hero({
           </div>
 
           {anchors.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {anchors.map(({ label, href }, index) => (
                 <a
                   key={href}
@@ -143,7 +143,7 @@ export function Hero({
                   href={href}
                   className={(index % 2 ? "animate-float-reverse" : "animate-float-slow") + " inline-flex min-h-9 items-center rounded-md border border-line bg-paper px-3 py-1.5 text-sm text-ink-2 transition-colors hover:border-accent/60 hover:text-ink hover:[animation-play-state:paused] focus-visible:[animation-play-state:paused]"}
                 >
-                  {translateCopy(label)}
+                  <span className={category === "ecommerce" ? "text-shimmer-ecommerce text-center [overflow-wrap:anywhere]" : undefined}>{translateCopy(label)}</span>
                 </a>
               ))}
             </div>

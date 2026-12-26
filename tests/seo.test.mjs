@@ -309,6 +309,14 @@ test("all nine product offers have five consistent canonical URLs, localized met
       assert.equal(metadata.alternates.canonical, path);
       assert.equal(metadata.openGraph.url, path);
       assert.equal(metadata.description, copy.description);
+      if (route.family === "short-drama" || route.family === "ott-streaming") {
+        const ott = route.family === "ott-streaming";
+        const messages = JSON.parse(readFileSync(`src/lib/messages/${language}.json`, "utf8"));
+        assert.equal(metadata.description, messages[`Seo.${ott ? "ott" : "microDrama"}.${route.offer}Description`]);
+        assert.notEqual(metadata.description, messages[`${ott ? "OttOverview" : "ShortDrama.top"}.${route.offer}.intro`]);
+        assert.equal(metadata.openGraph.description, metadata.description);
+        assert.equal(metadata.twitter.description, metadata.description);
+      }
       assert.equal(schema.name, copy.heading);
       assert.equal(schema.description, metadata.description);
       assert.equal(schema.offers.url, SITE_URL + path);
@@ -495,6 +503,33 @@ test("Saturday and Sunday offer only three evening UTC slots, respecting both cu
   assert.equal(schedule.at(-1).slots.at(-1), "2099-03-14T18:00:00.000Z");
 });
 
+test("demo picker groups the same UTC appointments by the visitor's local dates and daylight saving time", () => {
+  const { getDemoSchedule, isDemoTimeAvailable } = loadTs("src/lib/lead-validation.ts");
+  const { getLocalDemoSchedule, readDemoTimeZone, formatDemoTimeForNotification } = loadTs("src/lib/demo-timezone.ts");
+  const now = Date.parse("2027-03-26T10:00:00Z");
+  const utcSlots = getDemoSchedule(now).flatMap(day => day.slots);
+
+  for (const timeZone of ["Europe/Berlin", "Europe/London", "America/New_York", "America/Los_Angeles", "Asia/Kolkata", "Asia/Kathmandu", "Pacific/Auckland", "UTC"]) {
+    assert.equal(readDemoTimeZone(timeZone), timeZone);
+    const schedule = getLocalDemoSchedule(now, timeZone);
+    const localDate = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+    assert.deepEqual(schedule.flatMap(day => day.slots), utcSlots);
+    assert.ok(schedule.every(day => day.slots.every(slot => localDate.format(new Date(slot)) === day.date && isDemoTimeAvailable(slot, now))));
+  }
+
+  const india = getLocalDemoSchedule(now, "Asia/Kolkata");
+  assert.ok(india[0].slots.includes("2027-03-26T18:00:00.000Z"));
+  assert.ok(india[1].slots.includes("2027-03-26T18:30:00.000Z"));
+  assert.match(formatDemoTimeForNotification("2027-03-26T18:30:00.000Z", "Asia/Kolkata"), /27 Mar 2027.*00:00 GMT\+5:30/);
+  assert.match(formatDemoTimeForNotification("2027-03-27T18:00:00.000Z", "Europe/Berlin"), /19:00 GMT\+1/);
+  assert.match(formatDemoTimeForNotification("2027-03-28T18:00:00.000Z", "Europe/Berlin"), /20:00 GMT\+2/);
+  assert.match(formatDemoTimeForNotification("2027-03-26T14:30:00.000Z", "America/New_York"), /10:30 GMT-4/);
+  assert.match(formatDemoTimeForNotification("2027-03-26T14:30:00.000Z", "Asia/Kathmandu"), /20:15 GMT\+5:45/);
+  for (const invalid of [null, {}, "Mars/Olympus", "Europe/Berlin\nInjected", "a".repeat(101)]) {
+    assert.equal(readDemoTimeZone(invalid), undefined);
+  }
+});
+
 test("the Christmas offer is eligible again at the six-hour cooldown boundary", () => {
   const { canShowChristmasOffer, CHRISTMAS_OFFER_COOLDOWN_MS } = loadTs("src/lib/christmas-offer.ts");
   const lastShown = Date.parse("2099-12-15T10:00:00Z");
@@ -536,13 +571,17 @@ test("API never reports undelivered inquiries as accepted; notification requests
     const { getDemoSchedule } = loadTs("src/lib/lead-validation.ts");
     const { CHRISTMAS_OFFER_PACKAGE } = loadTs("src/lib/christmas-offer.ts");
     const preferredDemoTime = getDemoSchedule(Date.now()).at(-1).slots.at(-1);
-    assert.equal((await (await POST(request({ preferredDemoTime, package: CHRISTMAS_OFFER_PACKAGE }))).json()).accepted, true);
+    assert.equal((await (await POST(request({ preferredDemoTime, preferredDemoTimeZone: "Europe/Berlin", package: CHRISTMAS_OFFER_PACKAGE }))).json()).accepted, true);
     assert.equal(notifications.length, 2);
     for (const notification of notifications) {
       assert.match(notification, /Preferred demo time \(UTC\):/);
       assert.ok(notification.includes(preferredDemoTime.slice(0, 16).replace("T", " ")));
+      assert.match(notification, /Preferred demo time \(customer local\):.*\(Europe\/Berlin\)/);
       assert.ok(notification.includes("Christmas offer — platform suite + source code license"));
     }
+    notifications.length = 0;
+    assert.equal((await (await POST(request({ preferredDemoTime, preferredDemoTimeZone: "invalid-zone" }))).json()).accepted, true);
+    assert.ok(notifications.every(notification => notification.includes("Preferred demo time (UTC)") && !notification.includes("Preferred demo time (customer local)")));
   } finally {
     globalThis.fetch = originalFetch;
     for (const [index, key] of keys.entries()) {

@@ -5,6 +5,7 @@ import { offerPageCopy, type ChildOffer } from "@/lib/offer-page-copy";
 import { ECOMMERCE_APP_PRICING_TIERS, ECOMMERCE_WEB_PRICING_TIERS } from "@/lib/constants";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { StreamingFeatures } from "@/components/sections/StreamingFeatures";
 import { Hero } from "@/components/sections/Hero";
 import { TechStackStrip } from "@/components/sections/TechStackStrip";
 import { EcommerceArchitecture } from "@/components/sections/EcommerceArchitecture";
@@ -43,16 +44,16 @@ export default function EcommerceOfferPage({ language = "en", offer }: { languag
           ]}
           badge={badge}
           headline={copy.heading}
-          subtitle={copy.description}
+          subtitle={englishMessage(app ? "EcommerceHero.app.intro" : "EcommerceHero.web.intro")}
           anchors={[
-            { label: app ? englishMessage("EcommerceProof.appTitle") : englishMessage("EcommerceProof.title"), href: "#work" },
-            { label: englishMessage("ShortDrama.top.included"), href: "#architecture" },
-            { label: englishMessage("ShortDrama.top.pricing"), href: "#pricing" },
+            { label: englishMessage("ShortDrama.top.production"), href: "#architecture" },
+            { label: englishMessage("CommerceHero.live"), href: "#work" },
           ]}
         />
         <EcommerceProof offer={offer} />
         <TechStackStrip mode={offer} wide headline={englishMessage("EcommerceArchitecture.techTitle")} subheadline={englishMessage("constants.deployment.to.your.aws.google.cloud.or.azure.98716f6")} />
         <EcommerceArchitecture offer={offer} />
+        <StreamingFeatures family="ecommerce" offer={offer} />
         <EcommerceRollout offer={offer} />
         <CompleteStoreCallout />
         <Pricing title={pricingTitle} intro={pricingIntro} hideCalculator tiers={app ? ECOMMERCE_APP_PRICING_TIERS : ECOMMERCE_WEB_PRICING_TIERS}>

@@ -70,14 +70,14 @@ export function StreamingHero({ heading, badge, intro, tierId, theme, previewCla
               <ArrowUpRight className="size-3 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
             </a>
           </div>
-          <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2">
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
             {quickLinks.map(({ href, label }, index) => (
               <a
                 key={href}
                 href={href}
                 className={`${index === 1 ? "animate-float-reverse" : "animate-float-slow"} inline-flex min-h-9 items-center rounded-md border border-line bg-paper px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:border-accent/60 hover:text-ink hover:[animation-play-state:paused] focus-visible:[animation-play-state:paused]`}
               >
-                {t(label)}
+                <span className="short-drama-title-accent mx-auto text-center [overflow-wrap:anywhere]">{t(label)}</span>
               </a>
             ))}
           </div>

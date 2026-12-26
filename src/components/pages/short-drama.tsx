@@ -5,6 +5,8 @@ import type { Language } from "@/types";
 import { SHORT_DRAMA_PATHS } from "@/lib/short-drama-paths";
 import { SHORT_DRAMA_FAQS, SHORT_DRAMA_BASE_PRICING_TIERS } from "@/lib/constants";
 import { ShortDramaOverview } from "@/components/sections/ShortDramaOverview";
+import { StreamingFeatures } from "@/components/sections/StreamingFeatures";
+import { shortDramaAnalyticsScreen } from "@/components/sections/streaming-architecture";
 import { SHORT_DRAMA_PACKAGES } from "@/lib/short-drama-offers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -81,7 +83,7 @@ export default function ShortDramaPlatformPage({ language = "en" }: { language?:
         { src: "/showcase/microdrama-admin-home-sections.webp", alt: englishMessage("ShortDrama.media.adminHomeSections") },
         { src: "/showcase/microdrama-admin-ranked-series.webp", alt: englishMessage("ShortDrama.media.adminRankedSeries") },
         { src: "/showcase/microdrama-admin-overview.webp", alt: englishMessage("ShortDrama.media.adminOverview") },
-        { src: "/showcase/microdrama-admin-analytics.webp", alt: englishMessage("ShortDrama.media.analytics") },
+        shortDramaAnalyticsScreen,
         { src: "/showcase/microdrama-admin-sign-in.webp", alt: englishMessage("ShortDrama.media.adminSignIn") },
       ],
     },
@@ -113,6 +115,7 @@ export default function ShortDramaPlatformPage({ language = "en" }: { language?:
           </div>
         </Section>
 
+        <StreamingFeatures family="short-drama" offer="platform" />
         <StreamingRollout family="short-drama" offer="platform" />
 
         {/* Dedicated Base Pricing ($4,999 / $1,999 / $20/hr) */}

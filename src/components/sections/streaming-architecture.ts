@@ -17,10 +17,16 @@ const websiteScreens = [
   { src: "/showcase/microdrama-web-player.webp", alt: englishMessage("ShortDrama.top.web.image") },
 ];
 
+export const shortDramaAnalyticsScreen = {
+  src: "/showcase/microdrama-admin-analytics.webp",
+  alt: englishMessage("ShortDrama.media.analytics"),
+  fullSizeLabel: englishMessage("ShortDrama.features.analytics.sample"),
+};
+
 const adminScreens = [
   { src: "/showcase/microdrama-admin-series.webp", alt: englishMessage("ShortDrama.media.series") },
   { src: "/showcase/microdrama-admin-episodes.webp", alt: englishMessage("ShortDrama.media.episodes") },
-  { src: "/showcase/microdrama-admin-analytics.webp", alt: englishMessage("ShortDrama.media.analytics") },
+  { src: "/showcase/microdrama-admin-home-sections.webp", alt: englishMessage("ShortDrama.media.adminHomeSections") },
 ];
 
 export const shortDramaAppModule: ArchitectureModuleContent = {
@@ -58,7 +64,7 @@ export const shortDramaAdminModule: ArchitectureModuleContent = {
   ],
   galleryLabel: englishMessage("OttOverview.microdramaExample"),
   imageNote: englishMessage("StreamingArchitecture.example.admin"),
-  images: adminScreens,
+  images: [...adminScreens, shortDramaAnalyticsScreen],
 };
 
 export const ottAppModule: ArchitectureModuleContent = {
@@ -98,7 +104,7 @@ export const ottAdminModule: ArchitectureModuleContent = {
   ],
   galleryLabel: englishMessage("OttOverview.microdramaExample"),
   imageNote: englishMessage("StreamingArchitecture.example.admin"),
-  images: adminScreens,
+  images: [...adminScreens, shortDramaAnalyticsScreen],
 };
 
 export const ottPlatformModules = [
