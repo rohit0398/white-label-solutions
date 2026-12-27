@@ -1,8 +1,12 @@
 # Project handoff: Mechatron Lab Solutions
 
-Last updated: **19 December 2026** (Asia/Calcutta).
+Last updated: **27 December 2026** (Asia/Calcutta).
 
 This document records the recent decisions and verified implementation so another AI agent or IDE can continue without reconstructing the conversation. Paths below are relative to the repository root. Current source and the user's latest instructions take precedence over this dated snapshot.
+
+## App development cost guide · 27 December 2026
+
+The English guide at `/blog/white-label-vs-custom-app-development-cost` uses the shared blog template and the catalogue prices in `src/lib/content/app-cost-guide.ts`. Keep the comparison editorial, with a worked example only. The custom proposal and operating expenses are illustrative. The 12 months cover post-launch operations. Avoid fixed build-duration scenarios. Lead with the app-only starting price and production readiness. Highlight “Tested with 5M+ users” specifically for Micro Drama in the opening callout and blog preview. This figure is distinct from concurrent capacity. The guide appears in All Guides and the sitemap, with links from Solutions and the three product families’ pricing articles.
 
 ## Read this first
 

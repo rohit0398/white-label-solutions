@@ -3,6 +3,7 @@ import { ADDITIONAL_PLATFORM_PATHS, ADDITIONAL_PLATFORM_SUMMARIES, OTHER_PLATFOR
 import { SHORT_DRAMA_PATHS } from "@/lib/short-drama-paths";
 import { priceText } from "@/lib/pricing-catalog";
 import { SITE_URL } from "@/lib/site-config";
+import { APP_COST_GUIDE } from "@/lib/content/app-cost-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -513,6 +514,9 @@ export default function SolutionsCatalogPage() {
               </h2>
               <p className="mt-2 text-sm text-ink-2">
                 Schedule a 30-minute private walkthrough of the codebase, admin panels, and mobile apps.
+              </p>
+              <p className="mt-3 text-sm">
+                <Link className="underline underline-offset-4" href={`/blog/${APP_COST_GUIDE.slug}`}>Compare white-label and custom app development costs</Link>
               </p>
             </div>
             <div className="shrink-0">

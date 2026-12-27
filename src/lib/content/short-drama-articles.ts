@@ -10,6 +10,7 @@ export interface DramaArticle {
   image?: string;
   tags?: string[];
   intro: string;
+  takeawayTitle?: string;
   takeaway: string;
   datePublished?: string;
   dateModified?: string;

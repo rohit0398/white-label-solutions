@@ -5,6 +5,25 @@ import { NextRequest } from "next/server.js";
 import { unstable_getResponseFromNextConfig } from "next/experimental/testing/server.js";
 import { loadTs } from "./helpers/load-ts.mjs";
 
+test("app cost guide has a canonical route, valid anchors and working product links", () => {
+  const cache = new Map();
+  const { APP_COST_GUIDE: guide } = loadTs("src/lib/content/app-cost-guide.ts", cache);
+  const { default: sitemap } = loadTs("src/app/sitemap.ts", cache);
+  const paths = new Set(sitemap().map(entry => new URL(entry.url).pathname));
+  const route = `/blog/${guide.slug}`;
+  assert.ok(paths.has(route));
+  assert.ok(existsSync(`src/app/(english)${route}/page.tsx`));
+  assert.ok(existsSync(`public${guide.image}`));
+  const ids = new Set(guide.sections.map(section => section.id));
+  assert.equal(ids.size, guide.sections.length);
+  assert.ok(ids.has("compare-quotes"));
+  for (const section of guide.sections) {
+    for (const option of section.options ?? []) assert.ok(paths.has(option.href), option.href);
+  }
+  for (const link of guide.nextStep.links) assert.ok(paths.has(link.href), link.href);
+  for (const source of guide.sources) assert.ok(ids.has(source.sectionId), source.title);
+});
+
 test("additional platforms have unique indexable pages, quote-based schema, real demos and compact local media", () => {
   const cache = new Map();
   const { ADDITIONAL_PLATFORMS, additionalPlatform } = loadTs("src/lib/content/additional-platforms.ts", cache);
@@ -13,7 +32,7 @@ test("additional platforms have unique indexable pages, quote-based schema, real
   const { SITE_URL } = loadTs("src/lib/site-config.ts", cache);
   const paths = new Set(sitemap().map(item => new URL(item.url).pathname));
   assert.equal(ADDITIONAL_PLATFORMS.length, 5);
-  assert.equal(sitemap().length, 103);
+  assert.equal(sitemap().length, 104);
   assert.ok(paths.has("/solutions"));
   assert.equal(paths.has("/solutions/more-platforms"), false);
   for (const field of ["id", "heading", "seoTitle", "description"]) {

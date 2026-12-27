@@ -6,6 +6,7 @@ import { OTT_ARTICLES } from "@/lib/content/ott-articles";
 import { BUSINESS_PLATFORM_GUIDES } from "@/lib/content/business-platform-guides";
 import { displayPackagePrice, FAMILY_PACKAGE } from "@/lib/pricing-catalog";
 import { SITE_URL } from "@/lib/site-config";
+import { APP_COST_GUIDE } from "@/lib/content/app-cost-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -96,6 +97,16 @@ export default function BlogIndexPage() {
   };
 
   const posts: BlogPost[] = [
+    {
+      slug: APP_COST_GUIDE.slug,
+      category: "Pricing & ROI",
+      pillar: "all",
+      title: APP_COST_GUIDE.title,
+      excerpt: APP_COST_GUIDE.description,
+      readTime: "6 min read",
+      date: blogMonthFormat.format(new Date(APP_COST_GUIDE.datePublished)),
+      tags: APP_COST_GUIDE.tags,
+    },
     ...BUSINESS_PLATFORM_GUIDES.map((guide): BlogPost => ({ slug: guide.slug, category: "Business Platforms", pillar: "business-platforms", title: guide.title, excerpt: guide.description, readTime: "Launch guide", date: "November 2026", tags: guide.tags })),
     ...OTT_ARTICLES.map((article): BlogPost => {
       const date = article.dateModified ?? article.datePublished;
