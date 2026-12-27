@@ -1,4 +1,5 @@
 import { ECOMMERCE_PATHS } from "@/lib/solution-paths";
+import { APP_COST_GUIDE } from "@/lib/content/app-cost-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
@@ -40,7 +41,8 @@ export function EcommerceGuide({ guideKey }: { guideKey: EcommerceGuideKey }) {
   const showPricing = guideKey === "cost";
   const modified = guide.dateModified ?? ECOMMERCE_GUIDE_UPDATED;
   const dateLabel = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(modified));
-  const relatedLinks = [...guide.links, ...Object.values(ECOMMERCE_GUIDES)
+  const relatedLinks = [...guide.links,
+    ...(showPricing ? [{ href: `/blog/${APP_COST_GUIDE.slug}#compare-quotes`, label: "Compare a white-label launch with a custom build" }] : []), ...Object.values(ECOMMERCE_GUIDES)
     .filter(item => item.slug !== guide.slug)
     .map(item => ({ href: `/blog/${item.slug}`, label: item.title }))]
     .filter((item, index, links) => links.findIndex(other => other.href === item.href) === index);

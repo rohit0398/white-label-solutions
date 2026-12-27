@@ -2,6 +2,8 @@ import { SHORT_DRAMA_PATHS } from "@/lib/short-drama-paths";
 import { OTT_PATHS } from "@/lib/solution-paths";
 import { OTT_PACKAGES } from "@/lib/ott-offers";
 import { OTT_ARTICLES, OTT_COST_SLUG, ottArticle } from "@/lib/content/ott-articles";
+import { ECOMMERCE_GUIDES } from "@/lib/content/ecommerce-guides";
+import { APP_COST_GUIDE } from "@/lib/content/app-cost-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -25,6 +27,7 @@ import {
   MICRO_DRAMA_SOURCE_CODE_SLUG,
   MICRO_DRAMA_WEBSITE_ARCHITECTURE_SLUG,
   NETSHORT_LAUNCH_SLUG,
+  type DramaArticle,
   dramaArticle,
 } from "@/lib/content/short-drama-articles";
 import { displayPackagePrice, packageAmount, type PackageId } from "@/lib/pricing-catalog";
@@ -191,7 +194,11 @@ const articleVisuals: Partial<Record<string, {
 type ArticleFamily = "short-drama" | "ott";
 
 export function articleMetadata(slug: string, family: ArticleFamily = "short-drama"): Metadata {
-  const article = family === "ott" ? ottArticle(slug) : dramaArticle(slug);
+  return guideMetadata(family === "ott" ? ottArticle(slug) : dramaArticle(slug));
+}
+
+export function guideMetadata(article: DramaArticle): Metadata {
+  const { slug } = article;
   const url = `/blog/${slug}`;
   const title = article.seoTitle ?? article.title;
   const image = article.image ?? defaultArticleImage;
@@ -225,16 +232,26 @@ function PackageComparison({ family }: { family: ArticleFamily }) {
         </tr>)}</tbody>
       </table>
     </div>
+    <Link className="inline-block text-sm underline underline-offset-4" href={`/blog/${APP_COST_GUIDE.slug}#compare-quotes`}>Compare white-label and custom development costs</Link>
     <p className="text-sm text-ink-3">Each package includes 30 days of support after launch. We’ll confirm source-code access, any extra features and ongoing support in your proposal.</p>
   </section>;
 }
 
 export default function DramaArticlePage({ slug, family = "short-drama" }: { slug: string; family?: ArticleFamily }) {
+  return <GuideArticle article={family === "ott" ? ottArticle(slug) : dramaArticle(slug)} family={family} />;
+}
+
+export function GuideArticle({ article, family }: { article: DramaArticle; family: ArticleFamily | "pricing" }) {
+  const { slug } = article;
   const ott = family === "ott";
-  const article = ott ? ottArticle(slug) : dramaArticle(slug);
-  const platformPath = ott ? OTT_PATHS.platform : SHORT_DRAMA_PATHS.platform;
-  const familyLabel = ott ? "OTT streaming" : "Micro Drama";
-  const relatedArticles = ott ? OTT_ARTICLES : DRAMA_ARTICLES;
+  const pricing = family === "pricing";
+  const platformPath = pricing ? "/solutions" : ott ? OTT_PATHS.platform : SHORT_DRAMA_PATHS.platform;
+  const familyLabel = pricing ? "Solutions" : ott ? "OTT streaming" : "Micro Drama";
+  const relatedArticles = pricing ? [
+    dramaArticle("short-drama-app-development-cost"),
+    ECOMMERCE_GUIDES.cost,
+    ottArticle(OTT_COST_SLUG),
+  ] : ott ? OTT_ARTICLES : DRAMA_ARTICLES;
   const url = `${SITE_URL}/blog/${slug}`;
   const { previewSection, screenshots } = articleVisuals[slug] ?? {};
   const nextStep = article.nextStep ?? articleNextSteps[slug];
@@ -243,7 +260,7 @@ export default function DramaArticlePage({ slug, family = "short-drama" }: { slu
   const articleDate = article.dateModified ?? article.datePublished ?? updated;
   const whatsappUrl = nextStep?.whatsappMessage ? new URL(BRAND.contact.whatsappUrl) : undefined;
   if (whatsappUrl && nextStep?.whatsappMessage) whatsappUrl.searchParams.set("text", nextStep.whatsappMessage);
-  const showPackageComparison = slug === "short-drama-app-development-cost" || slug === MICRO_DRAMA_BUILDERS_SLUG || slug === OTT_COST_SLUG;
+  const showPackageComparison = !pricing && (slug === "short-drama-app-development-cost" || slug === MICRO_DRAMA_BUILDERS_SLUG || slug === OTT_COST_SLUG);
   return <div className="min-h-screen flex flex-col bg-paper text-ink">
     <JsonLd schema={{ "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.description,
       mainEntityOfPage: url, url, image: `${SITE_URL}${article.image ?? defaultArticleImage}`, inLanguage: "en",
@@ -264,24 +281,29 @@ export default function DramaArticlePage({ slug, family = "short-drama" }: { slu
           <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">{article.title}</h1>
           <p className="text-sm text-ink-3">By <Link href="/about" className="underline">Mechatron Lab Engineering Team</Link> · {article.datePublished && !article.dateModified ? "Published" : "Updated"} <time dateTime={articleDate}>{articleDateFormat.format(new Date(articleDate))}</time></p>
           <p className="text-lg leading-relaxed text-ink-2">{article.intro}</p>
-          <aside className="p-5 rounded-xl bg-wash border border-line"><p className="font-semibold mb-2">Before you start</p><p className="text-ink-2 leading-relaxed">{article.takeaway}</p></aside>
+          <aside className="p-5 rounded-xl bg-wash border border-line"><p className="font-semibold mb-2">{article.takeawayTitle ?? "Before you start"}</p><p className="text-ink-2 leading-relaxed">{article.takeaway}</p></aside>
+          {pricing && <a href="#compare-quotes" className="inline-block text-sm underline underline-offset-4">See both quotes side by side</a>}
           {showPackageComparison && <a href="#packages" className="inline-block text-sm underline underline-offset-4">See packages and prices</a>}
         </header>
-        <section aria-labelledby="launch-cta" className="space-y-3 rounded-2xl border border-line bg-wash p-5 sm:p-6">
-          <h2 id="launch-cta" className="text-xl font-semibold tracking-tight sm:text-2xl">{article.launchHeadline ?? (ott ? "Launch within 2–4 weeks" : "Get your short drama app ready in as little as 2 weeks")}</h2>
-          {article.launchIntro ? (
-            <p className="text-sm leading-relaxed text-ink-2">{article.launchIntro}</p>
-          ) : ott ? (
-            <p className="text-sm leading-relaxed text-ink-2">Try our MicroDrama test builds below for a reference catalog and viewing experience. For widescreen playback and the OTT features you need, request a walkthrough.</p>
-          ) : !article.launchHeadline && (
-            <p className="text-sm leading-relaxed text-ink-2">Setup takes an estimated 2–4 weeks once your videos, branding, and accounts are ready. Store review timing varies. Try our live web, iOS, and Android examples below.</p>
-          )}
-          <div className="flex flex-wrap gap-3">
-            <DemoButton tierId={packageId} trackingPlacement={`${slug}-top`}>Contact us about your launch</DemoButton>
-            <ContactWhatsAppLink href={whatsappUrl?.toString() ?? BRAND.contact.whatsappUrl} placement={`${slug}-top`} className={buttonClass("secondary")}>Chat on WhatsApp</ContactWhatsAppLink>
-          </div>
-        </section>
-        <ShortDramaLiveAccess emphasis="both" landing />
+        {!pricing && (
+          <>
+            <section aria-labelledby="launch-cta" className="space-y-3 rounded-2xl border border-line bg-wash p-5 sm:p-6">
+              <h2 id="launch-cta" className="text-xl font-semibold tracking-tight sm:text-2xl">{article.launchHeadline ?? (ott ? "Launch within 2–4 weeks" : "Get your short drama app ready in as little as 2 weeks")}</h2>
+              {article.launchIntro ? (
+                <p className="text-sm leading-relaxed text-ink-2">{article.launchIntro}</p>
+              ) : ott ? (
+                <p className="text-sm leading-relaxed text-ink-2">Try our MicroDrama test builds below for a reference catalog and viewing experience. For widescreen playback and the OTT features you need, request a walkthrough.</p>
+              ) : !article.launchHeadline && (
+                <p className="text-sm leading-relaxed text-ink-2">Setup takes an estimated 2–4 weeks once your videos, branding, and accounts are ready. Store review timing varies. Try our live web, iOS, and Android examples below.</p>
+              )}
+              <div className="flex flex-wrap gap-3">
+                <DemoButton tierId={packageId} trackingPlacement={`${slug}-top`}>Contact us about your launch</DemoButton>
+                <ContactWhatsAppLink href={whatsappUrl?.toString() ?? BRAND.contact.whatsappUrl} placement={`${slug}-top`} className={buttonClass("secondary")}>Chat on WhatsApp</ContactWhatsAppLink>
+              </div>
+            </section>
+            <ShortDramaLiveAccess emphasis="both" landing />
+          </>
+        )}
         <nav aria-label="Article contents" className="rounded-xl border border-line p-5 space-y-3"><h2 className="font-semibold">In this guide</h2><ol className="space-y-2 text-sm text-ink-2">{article.sections.map(section => <li key={section.id}><a className="underline underline-offset-4" href={`#${section.id}`}>{section.title}</a></li>)}</ol></nav>
         {article.sections.map(({ id, ...section }) => <section key={id} id={id} className="space-y-5 scroll-mt-24">
           <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
@@ -356,7 +378,7 @@ export default function DramaArticlePage({ slug, family = "short-drama" }: { slu
           {!article.datePublished && <p className="text-sm text-ink-3">App features and provider prices can change. The apps discussed here are independent of our product.</p>}
           <ul className="list-disc pl-5 space-y-2 text-sm">{furtherReading.map(source => <li key={source.url}><a href={source.url} className="underline underline-offset-4">{source.title}</a></li>)}</ul>
         </section>}
-        <nav aria-label={`Related ${familyLabel} guides`} className="border-t border-line pt-8 space-y-4"><h2 className="text-xl font-semibold">More {familyLabel} guides</h2><ul className="space-y-3">{relatedArticles.filter(item => item.slug !== slug).map(item => <li key={item.slug}><Link href={`/blog/${item.slug}`} className="text-ink-2 underline underline-offset-4">{item.title}</Link></li>)}{ott && <li><Link href="/blog/ott-video-streaming-development" className="text-ink-2 underline underline-offset-4">OTT Streaming Development Guide for Web and Mobile</Link></li>}</ul></nav>
+        <nav aria-label={`Related ${familyLabel} guides`} className="border-t border-line pt-8 space-y-4"><h2 className="text-xl font-semibold">More {pricing ? "pricing" : familyLabel} guides</h2><ul className="space-y-3">{relatedArticles.filter(item => item.slug !== slug).map(item => <li key={item.slug}><Link href={`/blog/${item.slug}`} className="text-ink-2 underline underline-offset-4">{item.title}</Link></li>)}{ott && <li><Link href="/blog/ott-video-streaming-development" className="text-ink-2 underline underline-offset-4">OTT Streaming Development Guide for Web and Mobile</Link></li>}</ul></nav>
       </article>
     </main><Footer />
   </div>;

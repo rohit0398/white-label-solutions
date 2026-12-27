@@ -1,4 +1,5 @@
 import { PRODUCT_ROUTES } from "@/lib/product-routes";
+import { APP_COST_GUIDE } from "@/lib/content/app-cost-guide";
 import type { MetadataRoute } from "next";
 import { ADDITIONAL_PLATFORM_PATHS } from "@/lib/additional-platform-paths";
 import { SITE_URL, LANGUAGES, LOCALIZED_PATHS, localizedPath, languageAlternates } from "@/lib/site-config";
@@ -17,6 +18,7 @@ const englishPaths = [
   CASE_STUDIES_PATH,
   ...Object.values(CASE_STUDIES).map(study => study.path),
   "/blog",
+  `/blog/${APP_COST_GUIDE.slug}`,
   ...BUSINESS_PLATFORM_GUIDES.map(guide => `/blog/${guide.slug}`),
   ...DRAMA_ARTICLES.map(article => `/blog/${article.slug}`),
   ...OTT_ARTICLES.map(article => `/blog/${article.slug}`),

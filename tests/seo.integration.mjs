@@ -4,7 +4,7 @@ const sitemapResponse = await fetch(`${origin}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 103);
+assert.equal(urls.length, 104);
 assert.equal(sitemap.includes("<lastmod>"), false);
 const dramaGuides = [
   "micro-drama-ai-video-trends",
@@ -156,6 +156,19 @@ for (const url of urls) {
     assert.ok(html.includes('href="/blog/micro-drama-backend-architecture#vip-playback-access"'), "Backend playback reference");
     assert.ok(html.includes('href="/solutions/launch-micro-drama-website"'), "Website package link");
     assert.match(html, /<meta property="og:image" content="[^"]+\/showcase\/microdrama-web-genres\.webp"/);
+  }
+  const costGuidePath = "/blog/white-label-vs-custom-app-development-cost";
+  if (path === costGuidePath) {
+    const articles = nodes.filter(node => node["@type"] === "Article");
+    assert.equal(articles.length, 1);
+    assert.equal(articles[0].mainEntityOfPage, url);
+    assert.ok(html.includes('id="compare-quotes"'));
+    assert.ok(html.includes('href="/blog/short-drama-app-development-cost"'));
+    assert.ok(html.includes('href="/blog/ecommerce-website-development-cost"'));
+    assert.ok(html.includes('href="/blog/white-label-ott-platform-cost"'));
+  }
+  if (["/blog", "/solutions", "/blog/short-drama-app-development-cost", "/blog/ecommerce-website-development-cost", "/blog/white-label-ott-platform-cost"].includes(path)) {
+    assert.ok(html.includes(`href="${costGuidePath}`), `Missing cost comparison link on ${path}`);
   }
   if (path === "/blog/short-drama-app-development-cost") {
     assert.ok(html.includes('id="packages"'), `Package comparison: ${path}`);
